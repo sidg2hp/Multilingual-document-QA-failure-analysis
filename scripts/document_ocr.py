@@ -152,12 +152,13 @@ def answer_question(reader, question, pages_read):
     return {"question": question, "status": status, "candidates": candidates}
 
 
-def extract(path, directory, lang, fields=(), previews=None):
+def extract(path, directory, lang, fields=(), previews=None, layout="auto"):
     import tesserocr
 
+    page_mode = {"auto": tesserocr.PSM.AUTO, "sparse": tesserocr.PSM.SPARSE_TEXT}[layout]
     model_path(directory, lang)
     started = time.perf_counter()
-    with tesserocr.PyTessBaseAPI(path=str(directory), lang=lang) as api:
+    with tesserocr.PyTessBaseAPI(path=str(directory), lang=lang, psm=page_mode) as api:
         result = []
         for number, image in enumerate(pages(path), start=1):
             result.append({"page": number, **read_page(api, image)})
@@ -167,6 +168,7 @@ def extract(path, directory, lang, fields=(), previews=None):
         "schema_version": 1,
         "source": path.name,
         "language": lang,
+        "layout": layout,
         "engine": tesserocr.tesseract_version().splitlines()[0],
         "model_sha256": DIGESTS[lang],
         "elapsed_seconds": round(time.perf_counter() - started, 3),
@@ -210,6 +212,7 @@ def main():
     scan = commands.add_parser("extract", help="Read a scan or multi-page PDF")
     scan.add_argument("input", type=Path)
     scan.add_argument("--language", choices=sorted(DIGESTS), default="eng")
+    scan.add_argument("--layout", choices=("auto", "sparse"), default="auto")
     scan.add_argument(
         "--field", action="append", default=[], help="Exact inline label preceding a colon"
     )
@@ -244,7 +247,9 @@ def main():
         if len(set(paths)) != len(paths):
             parser.error("Use distinct paths for the input, JSON and review")
         previews = [] if args.review else None
-        result = extract(args.input, args.models_dir, args.language, args.field, previews)
+        result = extract(
+            args.input, args.models_dir, args.language, args.field, previews, args.layout
+        )
         if args.question:
             from src.models.ollama_runner import OllamaVLMRunner
 
