@@ -1,5 +1,8 @@
 # Reproducing the harness
 
+The December laptop evaluation has its own [model setup, dataset selection and reproduction commands](results/local_pilot/laptop_evaluation.md).
+
+
 This file reproduces the **engineering pipeline**, not a paper result. As of
 commit `fca2cb2` there has been no real-model confirmatory run. Read
 `docs/peer_review.md` first.

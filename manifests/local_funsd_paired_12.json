@@ -1,0 +1,420 @@
+{
+  "schema_version": "1.0",
+  "name": "first_question_per_page_first_12_funsd",
+  "created_at_utc": "2026-12-05T19:08:03.574590+00:00",
+  "num_items": 12,
+  "num_documents": 12,
+  "counts": {
+    "by_dataset": {
+      "FUNSD": 12
+    },
+    "by_language": {
+      "en": 12
+    },
+    "by_script_type": {
+      "monolingual_latin": 12
+    },
+    "by_question_type": {
+      "field_extraction": 12
+    }
+  },
+  "content_sha256": "8ab1f733796b46d8e11f30573a8bda75e3450726b3b094766a036a21d257bd38",
+  "items": [
+    {
+      "sample_id": "0_q1",
+      "page_id": "0",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FAX NO\"?",
+      "question_sha256": "e90ab98ad27c74bc9ef2a2615e0bdf7d2446b2541398b169811f27c0f6a86e9c",
+      "answers": [
+        "(614) 466- 5087"
+      ],
+      "answer_sha256": "bb8cb4a325150c61a1420947db9db1a537c0f6cd536fa50e2973f13fb5538466",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "785d3d552928020d2548e493801cd13d498f759984b7f7a404327304691caa1e",
+      "image_sha256": "b204c09d1e4b5033b12643ca522acdc1db5943783e640fbb7aa584c25292c79f",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        466,
+        296,
+        580,
+        314
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "FAX NO"
+      }
+    },
+    {
+      "sample_id": "10_q0",
+      "page_id": "10",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CASE NAME\"?",
+      "question_sha256": "956b34c73cacd0f2d9dc537f05e59842453d5a3464c84a37f84ef4f253dc7b0c",
+      "answers": [
+        "Asbestos"
+      ],
+      "answer_sha256": "6b210ed7077c2ff578b1dde1a4078123e262932220e508053ea0a91086b2cf4c",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6c496f01908e95ea5439bc21c9107569a694c4fdee71e521244e1a20f7a987cf",
+      "image_sha256": "ca834c4999a2e265a0d260bae838d5e557e543de51b73b28f305a276375188df",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        318,
+        327,
+        383,
+        337
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "CASE NAME"
+      }
+    },
+    {
+      "sample_id": "11_q1",
+      "page_id": "11",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"For Review Please Comment Please Reply please Recycle\"?",
+      "question_sha256": "6ae10c99c702867f6cfb1a5aa727a297f42453d73ae961e67b2d4a7ab1db8ccd",
+      "answers": [
+        "(952) 694-2238"
+      ],
+      "answer_sha256": "761cd345d43cd52b3992ebd14908b32c024424a9ce43dce0acd8d56ea9fb3c9b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "0b4956b9bd5bf8555de0bf9a82c6c1e4d0e43acd6ae709315bdbb990c168f8f7",
+      "image_sha256": "3c77645950a83bd14769adc7edd1b0d4c0c87da728c3695b260b029504e19f25",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        470,
+        907,
+        557,
+        917
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "For Review Please Comment Please Reply please Recycle"
+      }
+    },
+    {
+      "sample_id": "1_q2",
+      "page_id": "1",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"SUBJECT\"?",
+      "question_sha256": "9726efef004130dbf3f84f5066ace343779e56dd11557677c600c2fe8b993c98",
+      "answers": [
+        "(ONLY IF PARTIAL REGION CONTINUE WITH DIVISION (S) SCOPE) Portland # REPS: 6 Boise # REPS: 2. 5 Eugene # REPS: 5 Seattle South # REPS: 7 Seattle North # REPS: 4 Helena # REPS: 4"
+      ],
+      "answer_sha256": "2b9a7f8fe93200e4b9236571e09f814a5ecb15851a7a41747f5622807341baf3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "089f6594099a432f50dd36cc427ca103d80bd051c0c6cc0587deb63128e97936",
+      "image_sha256": "eab1902161c4bbff64d5a77a3f8a4658497b8335abea768f99eb27383996698b",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        99,
+        320,
+        785,
+        445
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "SUBJECT"
+      }
+    },
+    {
+      "sample_id": "2_q1",
+      "page_id": "2",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TYPE OF PACKINGS\"?",
+      "question_sha256": "bd3d3ec9f9b52d106ba56716930257ab199fb90e93eef2105869f606a6e1a824",
+      "answers": [
+        "FULLS $ P/ V $"
+      ],
+      "answer_sha256": "9d64078e4b6350c0f15a1e5041ff9223a1e99cb9235e36471add5a867a51a5a7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "e2ee6c1052521bf9a4d59e443e85e575d481aac98c77abafdd66109a7846e0b7",
+      "image_sha256": "96fe4283ae47a5e155413ee37e63016ab58902bfca06acda025d4adc309d966f",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        238,
+        358,
+        377,
+        369
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "TYPE OF PACKINGS"
+      }
+    },
+    {
+      "sample_id": "3_q0",
+      "page_id": "3",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Submission for\"?",
+      "question_sha256": "c2743ab410f62919b3b0c284abb5cbb6c12aa92a7e9295bf127bcbda6c54932d",
+      "answers": [
+        "17"
+      ],
+      "answer_sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "1b6cda8d95d0eb0a3b3de1828bd39009e60e52bea4183afa5e60c20c072a9ee2",
+      "image_sha256": "e1f7eb1bdc5c5e8cf6702d07a877d9a82ec53658e50692441438b087f151e543",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        480,
+        304,
+        502,
+        315
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "Submission for"
+      }
+    },
+    {
+      "sample_id": "4_q1",
+      "page_id": "4",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"AUG 4 SEP 15 JUN 23 MAY 12 REGION\"?",
+      "question_sha256": "b62f9b1a58f2a9038e9d5e159c0dec26800187ab90629458c92ef2ed4e6d9499",
+      "answers": [
+        "7 7"
+      ],
+      "answer_sha256": "137c9a52db534fe419a6e96ed69ffbbaf698e3c2e26510900cca844bfb3fb0a2",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a61dfb4408a4f917bb9112d20a50bac8591e000ff7dfbc561615b52748328040",
+      "image_sha256": "0ff5942126ebb61dfc9630b59e279f1deeaf35b3bf3d7d168e6dc18b8bb56ba6",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        767,
+        397,
+        787,
+        446
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "AUG 4 SEP 15 JUN 23 MAY 12 REGION"
+      }
+    },
+    {
+      "sample_id": "5_q1",
+      "page_id": "5",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TYPE OF PACKINGS\"?",
+      "question_sha256": "bd3d3ec9f9b52d106ba56716930257ab199fb90e93eef2105869f606a6e1a824",
+      "answers": [
+        "All of Region 7."
+      ],
+      "answer_sha256": "bee47ac18dd081ff310324844d3893b800d6bce6d2bcda206e3e1c3d40d8e03c",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f242053bce8a94f0c5f695aed1aafc07d063105fa2080fc5e29222e8cfb090c3",
+      "image_sha256": "c0ea25f2b423226daba05ebdb2eb2d557a354b5bb3ebf412ba9f399acefb8a91",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        374,
+        337,
+        476,
+        352
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "TYPE OF PACKINGS"
+      }
+    },
+    {
+      "sample_id": "6_q2",
+      "page_id": "6",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"EFFECTIVENESS OF\"?",
+      "question_sha256": "d9ff201f84c6edd7e9d38906d1a744da9443744848cac307631a7d00f4dc9bbc",
+      "answers": [
+        "Overall pre- sell efforts were successful Retail accounts that previously stocked Style Full Price accepted the introduction of the low price"
+      ],
+      "answer_sha256": "1eb59033bdfd0c69e90457868db979fdc9963521a6ee1629d7a4158d263c4b0f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "e152f6decabb7c5f321610ec93174d8b2094a5f2efd79e79ae2d2d30975a069b",
+      "image_sha256": "771f12006bc5cbbebf4f3bf457ac48834ebcfea4223cae1eb6c1101fa428b29f",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        53,
+        236,
+        745,
+        265
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "EFFECTIVENESS OF"
+      }
+    },
+    {
+      "sample_id": "7_q1",
+      "page_id": "7",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"MAY 19 ☐ JUN 30 ☐ AUG 11 ☐ SEP 22\"?",
+      "question_sha256": "aeb5a56645010ebae9484b45b66659f5dca87371802dbaea9ebcef2e9b9168c0",
+      "answers": [
+        "☑"
+      ],
+      "answer_sha256": "5e0282733b9362c2934e352365960847fbaf53510031df6c042b038077b6a7d5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "32e4415efb1fb39c6a9b406ab48b4a79278706eaed616b5479ca118d7201f491",
+      "image_sha256": "5e964b96e7691d51aee17768f7469f84943436f6782718dfa0cf921a0823d6d7",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        757,
+        138,
+        789,
+        152
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "MAY 19 ☐ JUN 30 ☐ AUG 11 ☐ SEP 22"
+      }
+    },
+    {
+      "sample_id": "8_q1",
+      "page_id": "8",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE TO NYO\"?",
+      "question_sha256": "d0ff8df72ae1f959a46ca0162b2d1b38e51a729637e2a66b8a5f61072aee3c29",
+      "answers": [
+        "1/24/97 2 1 1 1"
+      ],
+      "answer_sha256": "000163f82abc0df76711705149ba880dfb90e92d02cd7032287e8648e5959a5d",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "e5bb4a8a3a4cedbe6c514be498f50b8569b308b67dcce721a6bf9c1a2e83813a",
+      "image_sha256": "41ce11a3f6da744d9751f0c9983776846ab95892e2d3e5e7f2dbc3d47e0b9c5c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        309,
+        126,
+        880,
+        507
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "DATE TO NYO"
+      }
+    },
+    {
+      "sample_id": "9_q0",
+      "page_id": "9",
+      "dataset_name": "FUNSD",
+      "dataset_revision": "7e7eeeedd84ce86540eb83cbbf7c75a3fcc7c7a5",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CASE NAME\"?",
+      "question_sha256": "956b34c73cacd0f2d9dc537f05e59842453d5a3464c84a37f84ef4f253dc7b0c",
+      "answers": [
+        "Wartnick, Chaber, Harowitz, Smith & Tigerman Madelyn J. Chaber 101 California Street, Suite 2200 San Francisco, California 94111 415 986- 5566 August 3, 1998 July 23, 1998 Lorillard Tobacco Company San Francisco Superior Court - No. 996378 Wanda G. Robinson and Carroll Robinson v Raybestos- Manhattan, et al."
+      ],
+      "answer_sha256": "7601dbab91ad932aeaa50548d0a5f033e06c382964d27fe28611d572c492588f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "270f84d72e52d2d6c313bb22ddb9862d26f3dab1ccfbb2b657e13a2115499603",
+      "image_sha256": "af9841ab117cca573f5c36e348b7cb6361be21675233b3e4b3fd728b01126d34",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        307,
+        165,
+        806,
+        431
+      ],
+      "metadata": {
+        "smi": 0.0,
+        "pairing": "derived_spatial_heuristic",
+        "field_label": "CASE NAME"
+      }
+    }
+  ]
+}

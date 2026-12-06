@@ -1,4 +1,6 @@
-# Local Pilot Results (RTX 3050)
+# November pilot results (RTX 3050)
+
+For the subsequent multilingual OCR measurements, paired VLM runs and reproduction commands, see the [December laptop evaluation](laptop_evaluation.md).
 
 **These are pilot artifacts, not paper evidence.** They were produced on the
 author's laptop before PARAM Ganga access, without human annotators, without a

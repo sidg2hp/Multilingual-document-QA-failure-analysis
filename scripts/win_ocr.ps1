@@ -48,14 +48,18 @@ $stream.Seek(0) | Out-Null
 $decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
 $bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
 
-$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+$language = [Windows.Media.Ocr.OcrEngine]::AvailableRecognizerLanguages |
+    Where-Object { $_.LanguageTag -match '^en(-|$)' } | Select-Object -First 1
+if ($null -eq $language) { throw "No English OCR recognizer installed." }
+$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($language)
 if ($null -eq $engine) {
     Write-Error "No Windows OCR engine is available for the user profile languages."
     exit 2
 }
 $result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
 if ($Out -ne "") {
-    Set-Content -Path $Out -Value $result.Text -Encoding utf8
+    Set-Content -LiteralPath $Out -Value $result.Text -Encoding utf8
+    Write-Output $engine.RecognizerLanguage.LanguageTag
 } else {
     Write-Output $result.Text
 }

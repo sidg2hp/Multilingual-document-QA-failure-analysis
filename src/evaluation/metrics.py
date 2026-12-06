@@ -86,7 +86,7 @@ def normalize_text(
     norm = unicodedata.normalize("NFC", text or "")
     if canonicalize_indic_digits:
         norm = "".join(
-            chr(ord(ch) - 0x66 + ord("0"))
+            str(unicodedata.decimal(ch))
             if any(low <= ord(ch) <= high for low, high in INDIC_DIGIT_RANGES)
             else ch
             for ch in norm

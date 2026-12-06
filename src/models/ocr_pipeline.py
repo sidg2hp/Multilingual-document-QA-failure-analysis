@@ -88,6 +88,7 @@ class CascadedOCRPipeline:
         self._reader_model = None
         self._paddle_ocr = None
         self._warnings: List[str] = []
+        self._paddle_language = None
 
     # -- lifecycle ---------------------------------------------------------
     def _load_reader_llm(self) -> None:
@@ -175,8 +176,8 @@ class CascadedOCRPipeline:
             import numpy as np
             from paddleocr import PaddleOCR
 
-            if self._paddle_ocr is None:
-                paddle_lang = PADDLE_LANG_MAP.get(language, "en")
+            paddle_lang = PADDLE_LANG_MAP.get(language, "en")
+            if self._paddle_ocr is None or self._paddle_language != paddle_lang:
                 if language not in PADDLE_LANG_MAP:
                     self._warnings.append(
                         f"PaddleOCR has no verified code for '{language}'; used 'en'."
@@ -187,6 +188,7 @@ class CascadedOCRPipeline:
                     )
                 except TypeError:  # PaddleOCR 3.x removed show_log
                     self._paddle_ocr = PaddleOCR(use_angle_cls=True, lang=paddle_lang)
+                self._paddle_language = paddle_lang
             result = self._paddle_ocr.ocr(np.asarray(image.convert("RGB")), cls=True)
             lines = []
             for page in result or []:
@@ -276,13 +278,13 @@ class CascadedOCRPipeline:
         ):
             if image is None:
                 raise ConditionNotSupported("Image condition without an image")
-            extracted_text = self.extract_text(image, sample.language)
+            extracted_text = self.extract_text(image, sample.language_code or sample.language)
             context = truncate_context(extracted_text, self.max_context_chars)
         elif condition == CounterfactualCondition.C3_ORACLE_TEXT:
             context = truncate_context(sample.oracle_text or "", self.max_context_chars)
             extracted_text = context
         elif condition == CounterfactualCondition.C3B_SHUFFLED_TEXT:
-            shuffled = shuffle_transcript(sample.oracle_text or "")
+            shuffled = shuffle_transcript(sample.oracle_text or "", seed=seed)
             if shuffled == (sample.oracle_text or ""):
                 raise ConditionNotSupported(
                     "Transcript cannot be shuffled (single unit); C3b is undefined"

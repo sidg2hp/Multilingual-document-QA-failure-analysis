@@ -128,6 +128,10 @@ def load_manifest(path: str) -> Dict[str, object]:
         raise ValueError(
             f"Unsupported manifest schema: {manifest.get('schema_version')!r}"
         )
+    if "content_sha256" in manifest:
+        actual = sha256_text(json.dumps(manifest["items"], sort_keys=True, ensure_ascii=False))
+        if actual != manifest["content_sha256"]:
+            raise ValueError("Manifest entries differ from the recorded content hash")
     return manifest
 
 
@@ -140,7 +144,13 @@ def filter_samples_by_manifest(
     for item in manifest.get("items", []):  # type: ignore[union-attr]
         sample_id = str(item["sample_id"])
         if sample_id in by_id:
-            ordered.append(by_id[sample_id])
+            sample = by_id[sample_id]
+            current = sample_record(sample)
+            for key in ("dataset_revision", "question_sha256", "answer_sha256",
+                        "oracle_text_sha256", "image_sha256"):
+                if key in item and item[key] != current[key]:
+                    raise ValueError(f"Frozen {key} differs for sample {sample_id}")
+            ordered.append(sample)
     missing = len(manifest.get("items", [])) - len(ordered)  # type: ignore[arg-type]
     if missing:
         raise ValueError(f"{missing} manifest items were not found in the dataset")

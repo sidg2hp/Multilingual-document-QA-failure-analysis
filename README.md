@@ -2,12 +2,7 @@
 
 **A counterfactual error-attribution harness for OCR-based and OCR-free document QA on multilingual documents.**
 
-> **Status (7 Nov 2026): research harness and pre-registered protocol, not a paper and not a validated empirical result.**
-> The confirmatory VLM run has not happened. The smoke pipeline is explicitly
-> non-reportable, and the laptop pilot is instrumentation evidence only. See
-> [`docs/peer_review.md`](docs/peer_review.md) for the adversarial review and
-> [`docs/claim_evidence_matrix.md`](docs/claim_evidence_matrix.md) for exactly
-> what may and may not be claimed today.
+> **December 2026.** The laptop edition now extracts documents locally and highlights the evidence for each returned field. The research harness also has a 30-page, ten-language OCR benchmark and a small paired document-QA pilot. The pre-registered confirmatory study remains open. [Laptop results and reproduction](results/local_pilot/laptop_evaluation.md)
 
 > **Formal report:** [Project report and PARAM Ganga compute request](reports/Document_QA_Failure_Analysis_Project_Report.pdf) — 26 pages, including the protocol, pilot evidence, compute plan, risk register, and endorsement page.
 
@@ -15,6 +10,44 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
+
+## Run it on your documents
+
+From PowerShell in this directory, the installed command reads scans, photographs, multi-page PDFs and TIFFs. This example uses a generated invoice in the examples directory.
+
+```powershell
+.\.venv\Scripts\doc-ocr extract examples\invoice.pdf --field Invoice --field Total --field Date --output outputs\invoice.json --review outputs\invoice.html
+Start-Process outputs\invoice.html
+```
+
+Select a value in the HTML file to highlight its source line on the scan. The JSON includes page numbers, OCR text, line boxes in rendered-page pixels and the OCR engine's confidence on a 0–100 scale. Field lookup expects a label and its value on the same line, separated by a colon. Repeated labels return all candidates for review. The review file embeds the scans and opens offline.
+
+For a fresh checkout on Windows, these commands create the environment and download just the requested language packs. Run from the repository root, or pass an explicit `--models-dir` to setup and extraction. Replace the input path with your own document.
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install -e ".[dev,local-ocr]"
+.\.venv\Scripts\doc-ocr setup eng hin
+.\.venv\Scripts\doc-ocr extract "C:\scans\page.pdf" --language hin --output outputs\page.json --review outputs\page.html
+```
+
+For free-form questions, start Ollama with the workspace model store. In one PowerShell window, run the following from the repository root.
+
+```powershell
+$env:OLLAMA_MODELS = (Resolve-Path .ollama\models).Path
+$env:OLLAMA_HOST = '127.0.0.1:11489'
+ollama serve
+```
+
+In a second window, point the reader at that server. A fresh Ollama installation can use its default model store and port instead. Run `ollama pull qwen2.5:1.5b` once against the chosen server if the model is missing.
+
+```powershell
+$env:OLLAMA_HOST = '127.0.0.1:11489'
+.\.venv\Scripts\doc-ocr extract examples\invoice.pdf --question "What is the invoice number?" --output outputs\invoice-qa.json --review outputs\invoice-qa.html
+```
+
+The reader proposes short answers from OCR text. Each returned candidate has to occur in a source line. A matching span can still answer the wrong question or contain an OCR mistake. Use the highlighted scan for verification. CPU-only field lookup and OCR work with Ollama stopped.
+
 
 ## 1. The problem
 
@@ -308,7 +341,7 @@ novelty claim is only as strong as the confirmatory run that follows.
 | Statistics | Implemented | Cluster bootstrap, paired tests, McNemar, Holm, Wilson, ECE, AURC, MDE |
 | Router | Implemented; not run at scale | Text-free features, provenance guard, measured cost, GroupKFold |
 | Reporting | Implemented | Tables and figures generated from predictions; synthetic guard |
-| CI and tests | Green | 58 offline tests; GitHub Actions on Python 3.10 and 3.11 |
+| CI and tests | Green | CPU test matrix on Python 3.10 and 3.11, plus a native Windows OCR integration job |
 | Formal report | Complete | 26-page PDF and editable DOCX in `reports/` |
 | Confirmatory evidence | **Not yet** | Requires PARAM Ganga and the frozen manifest |
 
@@ -316,7 +349,9 @@ The repository has **more than 30 commits since the original scaffold `8f18b0c`*
 (32 at the time of this revision). The exact count is always
 `git rev-list --count 8f18b0c..HEAD`.
 
-## 7. What has actually been run (pilot only)
+## 7. November pilot
+
+The December laptop study adds multilingual OCR and a paired vision-model run. [December evaluation](results/local_pilot/laptop_evaluation.md)
 
 The laptop pilot exists to validate the measurement loop, not to test the
 hypotheses. It used:

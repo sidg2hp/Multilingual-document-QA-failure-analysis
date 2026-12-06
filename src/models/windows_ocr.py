@@ -54,9 +54,7 @@ class WindowsOCREngine:
                     "-ExecutionPolicy",
                     "Bypass",
                     "-File",
-                    str(SCRIPT),
-                    "-Path",
-                    str(SCRIPT),  # harmless probe; produces an error but proves invocation
+                    str(SCRIPT.with_name("win_ocr_languages.ps1")),
                 ],
                 capture_output=True,
                 text=True,
@@ -64,8 +62,10 @@ class WindowsOCREngine:
             )
         except (OSError, subprocess.TimeoutExpired):
             return False
-        self._checked = True
-        return True
+        self._checked = result.returncode == 0 and any(
+            tag.lower().split("-")[0] == "en" for tag in result.stdout.splitlines()
+        )
+        return self._checked
 
     def extract_text(self, image: Image.Image, language: str = "en") -> Tuple[str, dict]:
         if language.lower() not in {"en", "english"}:
@@ -80,7 +80,7 @@ class WindowsOCREngine:
         out_path = TEMP_DIR / f"text_{token}.txt"
         image.convert("RGB").save(image_path)
         try:
-            subprocess.run(
+            result = subprocess.run(
                 [
                     "powershell.exe",
                     "-NoProfile",
@@ -98,10 +98,12 @@ class WindowsOCREngine:
                 timeout=self.timeout_seconds,
                 check=False,
             )
-            text = out_path.read_text(encoding="utf-8-sig") if out_path.exists() else ""
+            if result.returncode != 0 or not out_path.exists():
+                raise WindowsOCRUnavailable(f"Windows OCR failed: {result.stderr.strip()}")
+            text = out_path.read_text(encoding="utf-8-sig")
             return text.strip(), {
                 "engine": self.name,
-                "recognizer_language": "en-GB",
+                "recognizer_language": result.stdout.strip(),
                 "ok": bool(text.strip()),
             }
         finally:

@@ -37,3 +37,13 @@ jobs:
           assert report["not_reportable_reason"]
           print("smoke report gating OK")
           PY
+  local-ocr:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,local-ocr]"
+      - run: doc-ocr setup eng
+      - run: python -m pytest tests/test_document_ocr.py -q

@@ -364,7 +364,7 @@ class OCRFreeVLMRunner:
 
         elif condition == CounterfactualCondition.C3B_SHUFFLED_TEXT:
             context = truncate_context(
-                shuffle_transcript(sample.oracle_text or ""), self.max_context_chars
+                shuffle_transcript(sample.oracle_text or "", seed=seed), self.max_context_chars
             )
             spec = build_prompt(condition, sample.question, context=context)
             raw = "[SMOKE]" if self.dry_run else self._generate_multimodal(None, spec)

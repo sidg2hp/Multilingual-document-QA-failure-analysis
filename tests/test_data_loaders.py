@@ -191,3 +191,7 @@ def test_manifest_roundtrip_and_stratification(tmp_path: Path) -> None:
     stratified = select_stratified(rows, group_key="language", per_group=2)
     assert len(stratified) == 2
     assert len({item.page_id for item in stratified}) == 2
+
+    items[0].question += " edited"
+    with pytest.raises(ValueError, match="question_sha256"):
+        filter_samples_by_manifest(items, loaded)
