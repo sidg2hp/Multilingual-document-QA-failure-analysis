@@ -8,8 +8,7 @@ abstract: >-
   reproducibility tooling. Version 0.2.0 adds local extraction, visual evidence review and laptop pilot
   measurements. The confirmatory study remains open.
 authors:
-  - family-names: "sidg2hp"
-    name: "sidg2hp"
+  - name: "sidg2hp"
 version: "0.2.0"
 date-released: "2026-12-06"
 license: MIT

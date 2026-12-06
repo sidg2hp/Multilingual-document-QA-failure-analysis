@@ -492,8 +492,7 @@ The full plan, risk register, and endorsement page are in the
 
 ### Limitations that must appear in any paper
 
-- No confirmatory results yet; the pilot uses a weak English-only OCR engine and
-  a 1.5B reader.
+- The November pilot used English Windows OCR. The December pilot used multilingual Tesseract and a 1.5B text reader. Confirmatory results remain pending.
 - The Indic arm has no gold boxes; layout claims are tested on FUNSD or on a
   separately verified subset.
 - Generated questions may not reflect natural information needs.
@@ -538,6 +537,9 @@ The full plan, risk register, and endorsement page are in the
    mechanistic claim; release the artifact.
 
 ## 14. Documentation index
+
+- [Release changes](CHANGELOG.md)
+- [December laptop evaluation](results/local_pilot/laptop_evaluation.md)
 
 - [Formal report (PDF)](reports/Document_QA_Failure_Analysis_Project_Report.pdf)
 - [Formal report (DOCX)](reports/Document_QA_Failure_Analysis_Project_Report.docx)
