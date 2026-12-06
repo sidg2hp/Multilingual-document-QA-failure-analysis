@@ -1,6 +1,6 @@
 # Where Does Document Understanding Break?
 
-**A counterfactual error-attribution harness for OCR-based and OCR-free document QA on multilingual documents.**
+**Local document extraction and failure analysis for multilingual document QA · v0.2.0**
 
 > **December 2026.** The laptop edition now extracts documents locally and highlights the evidence for each returned field. The research harness also has a 30-page, ten-language OCR benchmark and a small paired document-QA pilot. The pre-registered confirmatory study remains open. [Laptop results and reproduction](results/local_pilot/laptop_evaluation.md)
 
@@ -13,28 +13,24 @@
 
 ## Run it on your documents
 
-From PowerShell in this directory, the installed command reads scans, photographs, multi-page PDFs and TIFFs. This example uses a generated invoice in the examples directory.
+Clone the repository and run these commands from its root in PowerShell. The Windows extraction workflow was tested with Python 3.12. Setup downloads the English OCR model once. Subsequent extraction and HTML review run offline.
 
 ```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -e ".[local-ocr]"
+.\.venv\Scripts\doc-ocr setup eng
 .\.venv\Scripts\doc-ocr extract examples\invoice.pdf --field Invoice --field Total --field Date --output outputs\invoice.json --review outputs\invoice.html
 Start-Process outputs\invoice.html
 ```
 
-Select a value in the HTML file to highlight its source line on the scan. The JSON includes page numbers, OCR text, line boxes in rendered-page pixels and the OCR engine's confidence on a 0–100 scale. Field lookup expects a label and its value on the same line, separated by a colon. Repeated labels return all candidates for review. The review file embeds the scans and opens offline.
+The example returns invoice number `INV-1042`, total `1450.00` and a missing date. Select a value to highlight its source line. Each JSON candidate includes its page, bounding box in rendered-page pixels and OCR confidence. The HTML embeds the source scans. Field lookup expects a label and value on the same line with a colon between them. Repeated labels return all candidates for review.
 
-For a fresh checkout on Windows, these commands create the environment and download just the requested language packs. Run from the repository root, or pass an explicit `--models-dir` to setup and extraction. Replace the input path with your own document.
-
-```powershell
-uv venv --python 3.12 .venv
-uv pip install -e ".[dev,local-ocr]"
-.\.venv\Scripts\doc-ocr setup eng hin
-.\.venv\Scripts\doc-ocr extract "C:\scans\page.pdf" --language hin --output outputs\page.json --review outputs\page.html
-```
+To read a Hindi document, run `doc-ocr setup hin` and pass `--language hin` to extraction. Run `doc-ocr setup --help` for all supported language codes. The executable is under `.venv\Scripts` unless you activate the environment.
 
 For free-form questions, start Ollama with the workspace model store. In one PowerShell window, run the following from the repository root.
 
 ```powershell
-$env:OLLAMA_MODELS = (Resolve-Path .ollama\models).Path
+$env:OLLAMA_MODELS = (New-Item -ItemType Directory -Force .ollama\models).FullName
 $env:OLLAMA_HOST = '127.0.0.1:11489'
 ollama serve
 ```
@@ -345,10 +341,6 @@ novelty claim is only as strong as the confirmatory run that follows.
 | Formal report | Complete | 26-page PDF and editable DOCX in `reports/` |
 | Confirmatory evidence | **Not yet** | Requires PARAM Ganga and the frozen manifest |
 
-The repository has **more than 30 commits since the original scaffold `8f18b0c`**
-(32 at the time of this revision). The exact count is always
-`git rev-list --count 8f18b0c..HEAD`.
-
 ## 7. November pilot
 
 The December laptop study adds multilingual OCR and a paired vision-model run. [December evaluation](results/local_pilot/laptop_evaluation.md)
@@ -427,7 +419,7 @@ source .venv/bin/activate
 
 pip install -e ".[data,gpu,ocr,dev]"   # CPU-only: pip install -e ".[dev]"
 
-pytest -q                              # 58 offline tests; no network/GPU/data
+pytest -q                              # CPU suite; optional native tests require the OCR extra and language pack
 python scripts/run_experiment.py --mode smoke --max-samples 3 --seed 42
 ```
 
@@ -476,7 +468,7 @@ src/
   routing/                  # text-free features, measured-cost router
   evaluation/               # metrics, attribution, statistics
 results/local_pilot/        # pilot artifacts and limitations
-tests/                      # 58 offline tests
+tests/                      # unit and integration tests
 ```
 
 ## 11. The confirmatory study
