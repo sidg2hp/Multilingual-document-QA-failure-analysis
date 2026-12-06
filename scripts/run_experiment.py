@@ -116,6 +116,7 @@ SINGLE_SETTINGS = (
     "indic_vqa",
     "patram_local",
     "funsd_local",
+    "funsd_official",
     "indic_ocr_local",
     "synthetic",
 )
@@ -398,6 +399,15 @@ def load_samples(mode: str, cfg: dict, max_samples: int) -> List[DocumentQASampl
         ]
     if mode == "funsd":
         return list(stream_funsd_samples(max_samples=max_samples))
+    if mode == "funsd_official":
+        from itertools import islice
+
+        from src.data.funsd_official import load_official_funsd
+
+        archive = cfg.get("datasets", {}).get("funsd", {}).get(
+            "official_archive", "data/cache/funsd_official/dataset.zip"
+        )
+        return list(islice(load_official_funsd(Path(archive)), max_samples))
     if mode in ("funsd_local", "indic_ocr_local"):
         dataset = "funsd" if mode == "funsd_local" else "indic_ocr"
         cache_dir = (
@@ -921,7 +931,11 @@ def main() -> None:
     if args.max_samples < 1:
         parser.error("--max-samples must be positive")
     # Local manifests can select rows beyond the initial contiguous slice.
-    limit = 100000 if args.manifest and args.mode in ("funsd_local", "indic_ocr_local") else args.max_samples
+    limit = (
+        100000
+        if args.manifest and args.mode in ("funsd_local", "funsd_official", "indic_ocr_local")
+        else args.max_samples
+    )
     samples = load_samples(args.mode, cfg, limit)
     if args.manifest:
         samples = filter_samples_by_manifest(samples, load_manifest(args.manifest))
@@ -1068,6 +1082,7 @@ def main() -> None:
         "indic_ocr",
         "patram_local",
         "funsd_local",
+        "funsd_official",
         "indic_ocr_local",
         "synthetic",
     }

@@ -98,6 +98,8 @@ clipped. Negative components are findings (an oracle intervention hurt).
 
 ---
 
+> The public IndicVisionBench OCR split has 83–90 pages per language. The original five-by-100 allocation below needs an amendment before confirmatory use. See the [follow-up validation](../results/local_pilot/followup_validation.md).
+
 ## 4. Data and sample
 
 ### 4.1 Intended set

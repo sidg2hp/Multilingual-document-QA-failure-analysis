@@ -1,0 +1,3224 @@
+{
+  "schema_version": "1.0",
+  "name": "probe_set_funsd_official",
+  "created_at_utc": "2026-12-06T05:10:58.674618+00:00",
+  "num_items": 100,
+  "num_documents": 47,
+  "counts": {
+    "by_dataset": {
+      "FUNSD:official": 100
+    },
+    "by_language": {
+      "en": 100
+    },
+    "by_script_type": {
+      "monolingual_latin": 100
+    },
+    "by_question_type": {
+      "field_extraction": 100
+    }
+  },
+  "content_sha256": "ab96f75ed432ba84427c8abfaaa83fef16a09a2e130914c483e15c91d24e733c",
+  "items": [
+    {
+      "sample_id": "official_82092117_q1",
+      "page_id": "82092117",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "George Baroody"
+      ],
+      "answer_sha256": "c0d71d7e66fb2bba4759b86ff8dfcc51cdd520d523943571201a6c184d63225b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "67b3ba9b3b7df896f9746c923ba999cd87ad9f5e58a018d9ac12fc3ea81f7c85",
+      "image_sha256": "5481d8223c38d21d8265b6c7d2b05c7cb85839da88e6a4ba1584da227501e4d2",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        142,
+        342,
+        236,
+        360
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82092117_q13",
+      "page_id": "82092117",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FAX NO.\"?",
+      "question_sha256": "9f74959ede1788fbff12888a5256c0fc6f9a26c6cbc47f64e2db1a565bad8b03",
+      "answers": [
+        "(614) 466- 5087"
+      ],
+      "answer_sha256": "bb8cb4a325150c61a1420947db9db1a537c0f6cd536fa50e2973f13fb5538466",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "67b3ba9b3b7df896f9746c923ba999cd87ad9f5e58a018d9ac12fc3ea81f7c85",
+      "image_sha256": "5481d8223c38d21d8265b6c7d2b05c7cb85839da88e6a4ba1584da227501e4d2",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        352,
+        296,
+        438,
+        314
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FAX NO."
+      }
+    },
+    {
+      "sample_id": "official_82092117_q4",
+      "page_id": "82092117",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Fax\"?",
+      "question_sha256": "5cd643ad7ab4b309e7316db6e648b936e38dc1531d84220bf676c1333cf898e8",
+      "answers": [
+        "614 -466 -5087"
+      ],
+      "answer_sha256": "e93cc50c1d983183290360454153f0e5b56d03eca61e1777f5449536dfefb62d",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "67b3ba9b3b7df896f9746c923ba999cd87ad9f5e58a018d9ac12fc3ea81f7c85",
+      "image_sha256": "5481d8223c38d21d8265b6c7d2b05c7cb85839da88e6a4ba1584da227501e4d2",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        275,
+        82,
+        354,
+        101
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Fax"
+      }
+    },
+    {
+      "sample_id": "official_82200067_0069_q0",
+      "page_id": "82200067_0069",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. Sparrow"
+      ],
+      "answer_sha256": "75453de5fa40603462c5dc87f72aa669e04603711e19a920bdb7861e455bfb4f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "ff477fa29ecb59c2edde9d3583d6d7a7ff444fed92898583fe62b8190c62c70e",
+      "image_sha256": "6c3fa8bc7ad12cd5a997476004232c2cb102e5c4fe0cc14d14491216b66fd35a",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        225,
+        141,
+        292,
+        154
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82200067_0069_q1",
+      "page_id": "82200067_0069",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "T. D. Blachly"
+      ],
+      "answer_sha256": "f880c22e0f548c8c7b326c7240de5a8f080dcd1aae83afebf9dc077331178d1e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "ff477fa29ecb59c2edde9d3583d6d7a7ff444fed92898583fe62b8190c62c70e",
+      "image_sha256": "6c3fa8bc7ad12cd5a997476004232c2cb102e5c4fe0cc14d14491216b66fd35a",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        225,
+        169,
+        287,
+        181
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_82200067_0069_q30",
+      "page_id": "82200067_0069",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"SEP 15\"?",
+      "question_sha256": "988d9dab06b51298fc92f1ec76be8588fbb0d86fff2402a41c62f1865878b141",
+      "answers": [
+        "x"
+      ],
+      "answer_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "ff477fa29ecb59c2edde9d3583d6d7a7ff444fed92898583fe62b8190c62c70e",
+      "image_sha256": "6c3fa8bc7ad12cd5a997476004232c2cb102e5c4fe0cc14d14491216b66fd35a",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        633,
+        198,
+        641,
+        208
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "SEP 15"
+      }
+    },
+    {
+      "sample_id": "official_82250337_0338_q0",
+      "page_id": "82250337_0338",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "Sam Zolot"
+      ],
+      "answer_sha256": "556c4064c640c39b5bfee8daadfc2ef684e87921abbcad0c1a9f72d371f41f20",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9f3d235f60487db96017fac5a015e0482558f4d8307fd7e94f795782a6f93998",
+      "image_sha256": "3ffb508adb6bfcb7f00a99fc6ee4d22ed053ac83f3ffd998be67aed2b074068d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        140,
+        201,
+        193,
+        214
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82250337_0338_q3",
+      "page_id": "82250337_0338",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"MANUFACTURER\"?",
+      "question_sha256": "dbbc30de0cc2001ed99fa811333f7a0b5955e91b9bc846b5fb639618c630136b",
+      "answers": [
+        "B&W"
+      ],
+      "answer_sha256": "36568d110deed994d288df1d124d737a862cd7f6ab94441cca1341ae795cb4dd",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9f3d235f60487db96017fac5a015e0482558f4d8307fd7e94f795782a6f93998",
+      "image_sha256": "3ffb508adb6bfcb7f00a99fc6ee4d22ed053ac83f3ffd998be67aed2b074068d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        451,
+        198,
+        476,
+        212
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "MANUFACTURER"
+      }
+    },
+    {
+      "sample_id": "official_82250337_0338_q4",
+      "page_id": "82250337_0338",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"BRAND\"?",
+      "question_sha256": "1beec25ec20e44828add7ffd5f7ca1cde6207a597b5423ad98f923e6890364f3",
+      "answers": [
+        "Kool Waterfall"
+      ],
+      "answer_sha256": "63757be69634574bfbd4abb95f93346186666a0bcf5e7c4c7395a9312f9c02f2",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9f3d235f60487db96017fac5a015e0482558f4d8307fd7e94f795782a6f93998",
+      "image_sha256": "3ffb508adb6bfcb7f00a99fc6ee4d22ed053ac83f3ffd998be67aed2b074068d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        405,
+        218,
+        472,
+        228
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "BRAND"
+      }
+    },
+    {
+      "sample_id": "official_82251504_q1",
+      "page_id": "82251504",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"cc\"?",
+      "question_sha256": "bac5fe6adbdab0326ace5620d682094425eceda9c5fb1a31c8321feceeac562b",
+      "answers": [
+        "D. O. S."
+      ],
+      "answer_sha256": "5478fc9775df39914bf7b8c406e91f63a9a1aa8bb4b6553805dfc69fecca2c02",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "310b5ff49f983a8e3e352b9e47ad1c9d3a6ecc331c9de13974b90ae21f2f17ba",
+      "image_sha256": "044b0304905430877b3e651edf4c319b1a1427674ea9d6958437a3d75c5cfff4",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        465,
+        256,
+        501,
+        268
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "cc"
+      }
+    },
+    {
+      "sample_id": "official_82251504_q18",
+      "page_id": "82251504",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Distribution by/ to\"?",
+      "question_sha256": "c35d96e68ac9f03cd4e015f267b6a783777a558280d931420b45af8be23a43f1",
+      "answers": [
+        "DM to RSM 1st of Month RSM to R W. C. 10th"
+      ],
+      "answer_sha256": "551d880d054dd31c5e803b0b2d317adc68b0ea30b455d67288e1cd6739658b0a",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "310b5ff49f983a8e3e352b9e47ad1c9d3a6ecc331c9de13974b90ae21f2f17ba",
+      "image_sha256": "044b0304905430877b3e651edf4c319b1a1427674ea9d6958437a3d75c5cfff4",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        446,
+        221,
+        572,
+        251
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Distribution by/ to"
+      }
+    },
+    {
+      "sample_id": "official_82251504_q3",
+      "page_id": "82251504",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"From\"?",
+      "question_sha256": "8268f8f895af33d729144ff373080c1d78317a7cac9c2c36caa5c2b127dfd350",
+      "answers": [
+        "Kent B. Mills"
+      ],
+      "answer_sha256": "110d468a30e06f71dc2c854007ad7abbd48c63c04a9101a37a4660630310af51",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "310b5ff49f983a8e3e352b9e47ad1c9d3a6ecc331c9de13974b90ae21f2f17ba",
+      "image_sha256": "044b0304905430877b3e651edf4c319b1a1427674ea9d6958437a3d75c5cfff4",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        316,
+        267,
+        390,
+        282
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "From"
+      }
+    },
+    {
+      "sample_id": "official_82252956_2958_q10",
+      "page_id": "82252956_2958",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"SUBJECT\"?",
+      "question_sha256": "9726efef004130dbf3f84f5066ace343779e56dd11557677c600c2fe8b993c98",
+      "answers": [
+        "OLD GOLD MENTHOL LIGHTS & ULTRA LIGHTS 100'S PROGRESS REPORT"
+      ],
+      "answer_sha256": "3baf7d801e2f386afc364afa50378c7eabfd3b12cc94e2d881953c1786050893",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "87c6baf3672693509e51d5dd12c4477fa88b65c5052b226a17247405413232fa",
+      "image_sha256": "226401fc703b5601f2a459d44df12ab75fcc8a0f0d9cd3ca1715d2036cbe2c4e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        190,
+        209,
+        624,
+        227
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "SUBJECT"
+      }
+    },
+    {
+      "sample_id": "official_82252956_2958_q8",
+      "page_id": "82252956_2958",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. Sparrow"
+      ],
+      "answer_sha256": "75453de5fa40603462c5dc87f72aa669e04603711e19a920bdb7861e455bfb4f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "87c6baf3672693509e51d5dd12c4477fa88b65c5052b226a17247405413232fa",
+      "image_sha256": "226401fc703b5601f2a459d44df12ab75fcc8a0f0d9cd3ca1715d2036cbe2c4e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        190,
+        108,
+        269,
+        126
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82252956_2958_q9",
+      "page_id": "82252956_2958",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "D. J. Landro"
+      ],
+      "answer_sha256": "4eec5fa23af4032ece6217f17e2ec59a892ac4daf5b90f6e1c09bb65f4a58644",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "87c6baf3672693509e51d5dd12c4477fa88b65c5052b226a17247405413232fa",
+      "image_sha256": "226401fc703b5601f2a459d44df12ab75fcc8a0f0d9cd3ca1715d2036cbe2c4e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        191,
+        143,
+        258,
+        161
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_82253058_3059_q2",
+      "page_id": "82253058_3059",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "MRS. K. A. SPARROW"
+      ],
+      "answer_sha256": "1328ec569651149cbb69421b15ad31cd85e166e4940b6f43ce7647df2a6f6960",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "35d281b4725fa7925657d63162d449666ca675ab9158ad2d42ef55d4a8ab3cee",
+      "image_sha256": "a11bf953ef1dd738e87359174a83b154e52c72113d2442443aac4cd32b5a0572",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        141,
+        203,
+        271,
+        218
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82253058_3059_q3",
+      "page_id": "82253058_3059",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "R. G. Ryan"
+      ],
+      "answer_sha256": "6bd38394d1d5f6cb47b00eaa7d3810d244cf3804cafa18edec022675252673c3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "35d281b4725fa7925657d63162d449666ca675ab9158ad2d42ef55d4a8ab3cee",
+      "image_sha256": "a11bf953ef1dd738e87359174a83b154e52c72113d2442443aac4cd32b5a0572",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        141,
+        222,
+        196,
+        237
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_82253058_3059_q9",
+      "page_id": "82253058_3059",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"MANUFACTURER\"?",
+      "question_sha256": "dbbc30de0cc2001ed99fa811333f7a0b5955e91b9bc846b5fb639618c630136b",
+      "answers": [
+        "R. J. Reynolds"
+      ],
+      "answer_sha256": "7e0600ababa3ae15416ee0763ce7c616dd8d2e176d9b0b96c7a3a6413abdace3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "35d281b4725fa7925657d63162d449666ca675ab9158ad2d42ef55d4a8ab3cee",
+      "image_sha256": "a11bf953ef1dd738e87359174a83b154e52c72113d2442443aac4cd32b5a0572",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        439,
+        204,
+        522,
+        219
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "MANUFACTURER"
+      }
+    },
+    {
+      "sample_id": "official_82253245_3247_q0",
+      "page_id": "82253245_3247",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. Sparrow"
+      ],
+      "answer_sha256": "75453de5fa40603462c5dc87f72aa669e04603711e19a920bdb7861e455bfb4f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "10d0613c63340a66439e11d816ee81b3878b858118384f7ff14380121cd5e1bb",
+      "image_sha256": "550f4406cd1bb7d2be2b3202a8eb059352d14f1d01f9442b220706736e9219fa",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        183,
+        91,
+        253,
+        107
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82253245_3247_q1",
+      "page_id": "82253245_3247",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "R. E. Lane"
+      ],
+      "answer_sha256": "76fbd4a5a698f054bffc4c8122b712e84d96158c9312553d5a1bc6a0dda06c8e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "10d0613c63340a66439e11d816ee81b3878b858118384f7ff14380121cd5e1bb",
+      "image_sha256": "550f4406cd1bb7d2be2b3202a8eb059352d14f1d01f9442b220706736e9219fa",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        182,
+        120,
+        235,
+        136
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_82253245_3247_q25",
+      "page_id": "82253245_3247",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"JUNE 30\"?",
+      "question_sha256": "c89dc30c97574241fceb05a73eee457824b5c8b3a44367619100a47ab85f22e9",
+      "answers": [
+        "X"
+      ],
+      "answer_sha256": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "10d0613c63340a66439e11d816ee81b3878b858118384f7ff14380121cd5e1bb",
+      "image_sha256": "550f4406cd1bb7d2be2b3202a8eb059352d14f1d01f9442b220706736e9219fa",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        500,
+        123,
+        512,
+        136
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "JUNE 30"
+      }
+    },
+    {
+      "sample_id": "official_82253362_3364_q0",
+      "page_id": "82253362_3364",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. Sparrow"
+      ],
+      "answer_sha256": "75453de5fa40603462c5dc87f72aa669e04603711e19a920bdb7861e455bfb4f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6e69edd78c0107063f94d3f462de297e0d2ba84195c6787bd1f1500c22cbe745",
+      "image_sha256": "1d869db018c9dba3f548d067160381da84015a630f73886a7ee1df54cfe88eba",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        176,
+        89,
+        236,
+        102
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82253362_3364_q1",
+      "page_id": "82253362_3364",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "J. L. McGinnis"
+      ],
+      "answer_sha256": "ca210929ab240e192db1fd22d573a9a0aa4e71e582f4bb5c6e0fbb1dfb8bd812",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6e69edd78c0107063f94d3f462de297e0d2ba84195c6787bd1f1500c22cbe745",
+      "image_sha256": "1d869db018c9dba3f548d067160381da84015a630f73886a7ee1df54cfe88eba",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        176,
+        112,
+        236,
+        126
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_82254765_q0",
+      "page_id": "82254765",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. SPARROW"
+      ],
+      "answer_sha256": "d6dd33533e3c3fd36fe9af2d5524db0437d9ad43282ce909cbbc41cd4e9953c7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "ca7412d241f24d1bc50b44cc60d7f5e830124ccae92ac5b4c424d3df2c5c55c6",
+      "image_sha256": "30dba87570924f04bda34d8bedadb7b4e05e42625b29fc4d9eeab452c512c61c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        215,
+        124,
+        304,
+        139
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_82254765_q15",
+      "page_id": "82254765",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE TO NYO\"?",
+      "question_sha256": "d0ff8df72ae1f959a46ca0162b2d1b38e51a729637e2a66b8a5f61072aee3c29",
+      "answers": [
+        "1/24/97"
+      ],
+      "answer_sha256": "8614209097d0de44aade7bc3b6a0d513298aa138aa7598c1c9654521e04145e0",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "ca7412d241f24d1bc50b44cc60d7f5e830124ccae92ac5b4c424d3df2c5c55c6",
+      "image_sha256": "30dba87570924f04bda34d8bedadb7b4e05e42625b29fc4d9eeab452c512c61c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        608,
+        126,
+        664,
+        139
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE TO NYO"
+      }
+    },
+    {
+      "sample_id": "official_82491256_q0",
+      "page_id": "82491256",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"COURT\"?",
+      "question_sha256": "3688ac5e8704694cad277e805fffb16ab613af499dba4ed14701159d989a1897",
+      "answers": [
+        "San Francisco Superior Court - No. 996378"
+      ],
+      "answer_sha256": "373c7ac055b2a460b46e6d81eaa5fdf209e01c01f455eb4a9eb4f225875573f1",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "e3edb337281545177d0528b5d8dc3cd53ec6cc42e815dd0680c87425406f9759",
+      "image_sha256": "8e00dcd372214ede5fb1e4243f665e02c25a5a731e0ae3cc659d40a543db23ee",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        232,
+        193,
+        454,
+        211
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "COURT"
+      }
+    },
+    {
+      "sample_id": "official_82491256_q4",
+      "page_id": "82491256",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CASE NAME\"?",
+      "question_sha256": "956b34c73cacd0f2d9dc537f05e59842453d5a3464c84a37f84ef4f253dc7b0c",
+      "answers": [
+        "Wanda G. Robinson and Carroll Robinson v Raybestos- Manhattan, et al."
+      ],
+      "answer_sha256": "b3a83031c9fd86718b98f547b5070147e48cf2e92f9c364406d6d0a08442a2ce",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "e3edb337281545177d0528b5d8dc3cd53ec6cc42e815dd0680c87425406f9759",
+      "image_sha256": "8e00dcd372214ede5fb1e4243f665e02c25a5a731e0ae3cc659d40a543db23ee",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        233,
+        165,
+        608,
+        182
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "CASE NAME"
+      }
+    },
+    {
+      "sample_id": "official_82504862_q0",
+      "page_id": "82504862",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"COURT\"?",
+      "question_sha256": "3688ac5e8704694cad277e805fffb16ab613af499dba4ed14701159d989a1897",
+      "answers": [
+        "San Francisco Superior Court- No. 996382"
+      ],
+      "answer_sha256": "3322d1929bda7fffef7eb342e02b4f216e21d0cd048aae704b0491f43e133809",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f487a5f86876a60730f0875500802154e725f3433b7f7b1ec10595ab13bb79ea",
+      "image_sha256": "f3ad68eb76fa972b75627fd76ce66202291a468b79af7ec02fc1119571465819",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        243,
+        196,
+        461,
+        211
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "COURT"
+      }
+    },
+    {
+      "sample_id": "official_82504862_q4",
+      "page_id": "82504862",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CASE NAME\"?",
+      "question_sha256": "956b34c73cacd0f2d9dc537f05e59842453d5a3464c84a37f84ef4f253dc7b0c",
+      "answers": [
+        "Donald D. Sellers and Robin J. Sellers v. Raybestos Manhattan et al."
+      ],
+      "answer_sha256": "ae1ce7265aeb8a059b2f3bb915de2db3efe5197f0dc14d5e73528dac63c12eeb",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f487a5f86876a60730f0875500802154e725f3433b7f7b1ec10595ab13bb79ea",
+      "image_sha256": "f3ad68eb76fa972b75627fd76ce66202291a468b79af7ec02fc1119571465819",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        243,
+        168,
+        592,
+        186
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "CASE NAME"
+      }
+    },
+    {
+      "sample_id": "official_82562350_q4",
+      "page_id": "82562350",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Mr. Randy Spell"
+      ],
+      "answer_sha256": "52ea4cacbffdcb942e2fcc139496d9c7b7cefdae4eccaa59d407c3363ed2cf51",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9b388b507722f4d0a33b9cf61159b66092049e7284c0c40023f07cba10a05842",
+      "image_sha256": "4514aaa0208647f60a81f4517c6f7c33defa34aa0d9834a9cdf7c4b22b87fc11",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        169,
+        331,
+        267,
+        350
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_82562350_q8",
+      "page_id": "82562350",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"From\"?",
+      "question_sha256": "8268f8f895af33d729144ff373080c1d78317a7cac9c2c36caa5c2b127dfd350",
+      "answers": [
+        "Rick Redfield"
+      ],
+      "answer_sha256": "cce0883451df8fcff4a6fb159a6b71de73c7467d327071c1c411d0e4ae285d0e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9b388b507722f4d0a33b9cf61159b66092049e7284c0c40023f07cba10a05842",
+      "image_sha256": "4514aaa0208647f60a81f4517c6f7c33defa34aa0d9834a9cdf7c4b22b87fc11",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        409,
+        334,
+        493,
+        349
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "From"
+      }
+    },
+    {
+      "sample_id": "official_82573104_q2",
+      "page_id": "82573104",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "December 9, 1999"
+      ],
+      "answer_sha256": "bc1dc6d3b7ce653a146b0927cbee4fea857b74e27963b9ea836371ce17baf094",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "deca9aae50586b44a44510423e9652607234206464d0f0075ded6f64f55c2ca0",
+      "image_sha256": "0c16be4c7a41a3c27bf0e918a691b3f84ec372e7ccf77957a62046bc509fab6b",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        282,
+        457,
+        412,
+        478
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_82573104_q3",
+      "page_id": "82573104",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Haney H. Bell, Esq."
+      ],
+      "answer_sha256": "15a810ec7ca68f239292879cccfa748136418afbe134fce59d1878310da38cf7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "deca9aae50586b44a44510423e9652607234206464d0f0075ded6f64f55c2ca0",
+      "image_sha256": "0c16be4c7a41a3c27bf0e918a691b3f84ec372e7ccf77957a62046bc509fab6b",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        282,
+        494,
+        419,
+        517
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_82837252_q0",
+      "page_id": "82837252",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "8/ 10/ 90"
+      ],
+      "answer_sha256": "68fc0931c3bd0881b5a8044a2f9eeedca305ccc5585598d4c3f87870874cc8d9",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "90d9d2fc261cde5138acb6546a788e0b237803cdc5595fed7aea112b26480268",
+      "image_sha256": "930494d6bb9b67f8256f7dfd8e362c15e7efce8f7781d30afdf2a504cc74aa98",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        189,
+        183,
+        240,
+        197
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_82837252_q7",
+      "page_id": "82837252",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"REPORTED BY\"?",
+      "question_sha256": "879df45b37534ede0e7310efaa209986ca5ebeccb223fbefa0bf8c898b5cd95e",
+      "answers": [
+        "BOBBY MILLS, REGIONAL SALES MGR., INDIANAPOLIS, IN"
+      ],
+      "answer_sha256": "d30a357e8a3128f06a9891a0edb8548a82aa8b904458adb848c0d9cdad739e63",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "90d9d2fc261cde5138acb6546a788e0b237803cdc5595fed7aea112b26480268",
+      "image_sha256": "930494d6bb9b67f8256f7dfd8e362c15e7efce8f7781d30afdf2a504cc74aa98",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        235,
+        140,
+        578,
+        157
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "REPORTED BY"
+      }
+    },
+    {
+      "sample_id": "official_83443897_q0",
+      "page_id": "83443897",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "January 11, 1999"
+      ],
+      "answer_sha256": "566b7611de8728cb79746a9d29d7c9a6d6984e04fdcfb21e3031f6480e916300",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "44a1def93987947715e090f8aecf66b10881e90aaff3ce3f0db45eeb714e91da",
+      "image_sha256": "a94ba4bfc0cb9a9e5027ef6b483d6730410e7ef61033e4108c509526f160657a",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        177,
+        221,
+        282,
+        240
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_83443897_q23",
+      "page_id": "83443897",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CLIENT NO.\"?",
+      "question_sha256": "3719dccd3baa30c09b159e0ed4c62696ef736b7009b2ba6ccb5e4d77478e4489",
+      "answers": [
+        "L8557 002"
+      ],
+      "answer_sha256": "a5757a33734665e9af5f6a310ab648db0814c18f6575cbf65521bd713b0a23dc",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "44a1def93987947715e090f8aecf66b10881e90aaff3ce3f0db45eeb714e91da",
+      "image_sha256": "a94ba4bfc0cb9a9e5027ef6b483d6730410e7ef61033e4108c509526f160657a",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        179,
+        249,
+        247,
+        266
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "CLIENT NO."
+      }
+    },
+    {
+      "sample_id": "official_83553333_3334_q0",
+      "page_id": "83553333_3334",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Sender\"?",
+      "question_sha256": "0d3f4833850f592434e2b7110ae6aaa1f200387794221c622c00699ccab267c6",
+      "answers": [
+        "Charles Duggan"
+      ],
+      "answer_sha256": "f14d1cc1923aafa0dc3230958493dfa244eea0e0c8c8a5dd250783dfb9ec9adb",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "654a81bec65bd4d81353fb05d9c56ef889f9f7abaafa25e02c975b2b8a64a852",
+      "image_sha256": "d8ab229f4a9c141ea8ae839826662ebb38a847f248badd46d13a1f7a777d7f3c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        253,
+        173,
+        366,
+        192
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Sender"
+      }
+    },
+    {
+      "sample_id": "official_83553333_3334_q14",
+      "page_id": "83553333_3334",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Fax Transmittal\"?",
+      "question_sha256": "55bffed2ecad94074a0a706609d3a2fe4f953303c6b1dfa869b8ef5cc48db401",
+      "answers": [
+        "450 Lexington Avenue New York, NY 10017 212- 450- 4000"
+      ],
+      "answer_sha256": "92853185dbbe085567daa7bc5f2a659651a3f278c2755ae3e6514a79ca9d596b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "654a81bec65bd4d81353fb05d9c56ef889f9f7abaafa25e02c975b2b8a64a852",
+      "image_sha256": "d8ab229f4a9c141ea8ae839826662ebb38a847f248badd46d13a1f7a777d7f3c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        43,
+        176,
+        158,
+        214
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Fax Transmittal"
+      }
+    },
+    {
+      "sample_id": "official_83573282_q0",
+      "page_id": "83573282",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "January 14, 1999"
+      ],
+      "answer_sha256": "db1c48b6cced1b23d791013cdc5bb231ec8a7dfc9c407eda2f88bb0e3690591c",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "26d09cd4813ede9f6ad253daa1486c0ab74427b6036f6436682c4a1674fbc7e6",
+      "image_sha256": "ba3b5819cdf2ed5c6872bd7d02a1a484a180a3186403334253f9821c1d72515e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        152,
+        279,
+        247,
+        297
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_83573282_q17",
+      "page_id": "83573282",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"No. of Pages\"?",
+      "question_sha256": "61beb5e7f796051b12bb2d555fd56756c0fc21a2f091d08839feed109f959946",
+      "answers": [
+        "37 (including this page)"
+      ],
+      "answer_sha256": "d87b68e3932ef34393da196e1e0aca76323864ed6215d3409a8732d01ec31058",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "26d09cd4813ede9f6ad253daa1486c0ab74427b6036f6436682c4a1674fbc7e6",
+      "image_sha256": "ba3b5819cdf2ed5c6872bd7d02a1a484a180a3186403334253f9821c1d72515e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        432,
+        272,
+        544,
+        297
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "No. of Pages"
+      }
+    },
+    {
+      "sample_id": "official_83594639_q0",
+      "page_id": "83594639",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "September 22, 1997"
+      ],
+      "answer_sha256": "c1ea42201707e67798963d18612653c77c40ff2db2291f036723b95c61dbd4f7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "d0359f869426970dd5c8e617a5e136795ab091238c4b3c322bc667e1b14739bd",
+      "image_sha256": "f7be724814dc1b9bff0c9eac95f108c863084db18aeeb227a4470c94ef392fac",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        208,
+        268,
+        316,
+        283
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_83594639_q1",
+      "page_id": "83594639",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Ron Milstein"
+      ],
+      "answer_sha256": "ce7796035e38cc38f04e1837c3d44242584fbdca91a37438e141b6b0d11517a8",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "d0359f869426970dd5c8e617a5e136795ab091238c4b3c322bc667e1b14739bd",
+      "image_sha256": "f7be724814dc1b9bff0c9eac95f108c863084db18aeeb227a4470c94ef392fac",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        208,
+        296,
+        278,
+        313
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_83624198_q2",
+      "page_id": "83624198",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "February 25, 1998"
+      ],
+      "answer_sha256": "e4dbcc4d593f2744419e905db9b2cf3846294b8d7de29b979a4fba9fd01ca82e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "c1818d96e639b4d3a0f4035b5522f705ffcedd342263036a7be725acb3cdd039",
+      "image_sha256": "b613200387b0c525361a836b01a6d1a81c354f1fc74f47ec39db0c6211a2bace",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        187,
+        240,
+        294,
+        257
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_83624198_q27",
+      "page_id": "83624198",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CLIENT NO.\"?",
+      "question_sha256": "3719dccd3baa30c09b159e0ed4c62696ef736b7009b2ba6ccb5e4d77478e4489",
+      "answers": [
+        "L8557 002"
+      ],
+      "answer_sha256": "a5757a33734665e9af5f6a310ab648db0814c18f6575cbf65521bd713b0a23dc",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "c1818d96e639b4d3a0f4035b5522f705ffcedd342263036a7be725acb3cdd039",
+      "image_sha256": "b613200387b0c525361a836b01a6d1a81c354f1fc74f47ec39db0c6211a2bace",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        187,
+        267,
+        259,
+        285
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "CLIENT NO."
+      }
+    },
+    {
+      "sample_id": "official_83635935_q0",
+      "page_id": "83635935",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "June 4, 1997"
+      ],
+      "answer_sha256": "29dcb01cdcb2ad98004c39665b08623e0389077eae3b27034d19158622eb9c26",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "fd8855cb2986f78bdae030f488cf1759315ea24f55eae7cc7b40f44ae6ef3735",
+      "image_sha256": "c230fdd691f8ef85bd59b9c78336e2424170fb79a688f7153d4091ebd5facb6e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        165,
+        366,
+        237,
+        383
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_83635935_q1",
+      "page_id": "83635935",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "Dr. Spears/ A. J. Stevens/ R. Milstein"
+      ],
+      "answer_sha256": "2da29df20623903c7566233db89f6058ed7e64c831bdf8be09d8882559271d0a",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "fd8855cb2986f78bdae030f488cf1759315ea24f55eae7cc7b40f44ae6ef3735",
+      "image_sha256": "c230fdd691f8ef85bd59b9c78336e2424170fb79a688f7153d4091ebd5facb6e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        169,
+        397,
+        356,
+        414
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_83641919_1921_q33",
+      "page_id": "83641919_1921",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "S. P. ZOLOT"
+      ],
+      "answer_sha256": "773017ef22f68b6daf84c9e8c4a9cb9418bf7bbdaa61bc060d8fa1cf5be93414",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6bf9a116ecc0c2f09d96699d803a06b375626300d1b5ed34027ab4986e25d6e5",
+      "image_sha256": "448e0efcdb08d06d84bb227c1ebabda02b30e0942c17a963c14abca8e5fe3bbc",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        144,
+        119,
+        205,
+        130
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_83641919_1921_q34",
+      "page_id": "83641919_1921",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "R. W. RICHARDSON"
+      ],
+      "answer_sha256": "2f1c2192ce6c560d5ae480ee66694336226d7e043968a59b44719eb79a093442",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6bf9a116ecc0c2f09d96699d803a06b375626300d1b5ed34027ab4986e25d6e5",
+      "image_sha256": "448e0efcdb08d06d84bb227c1ebabda02b30e0942c17a963c14abca8e5fe3bbc",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        142,
+        148,
+        244,
+        160
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_83772145_q23",
+      "page_id": "83772145",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TELECOPY NO\"?",
+      "question_sha256": "40a2384f0d8e9d6f42a881effface27a482fbb92034b2cf607120386794153da",
+      "answers": [
+        "212/ 545- 3297"
+      ],
+      "answer_sha256": "85e148af0d8f8a43f92479422be85036f3c19a3125624aea4b25b7dff84d8752",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "61169ad76decac3e81e053ce84ca36515e610f8aaf8360b3fd4d0967b260665e",
+      "image_sha256": "adf3c882f1e07733e76f503d3f4876c770aeb8eb4ff7161be895f27a1c91d45e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        482,
+        229,
+        565,
+        247
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TELECOPY NO"
+      }
+    },
+    {
+      "sample_id": "official_83772145_q5",
+      "page_id": "83772145",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "JACK REILLY"
+      ],
+      "answer_sha256": "abccca484541893bcff3259f2d7cb6050449821af83609559db065ab59352fc4",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "61169ad76decac3e81e053ce84ca36515e610f8aaf8360b3fd4d0967b260665e",
+      "image_sha256": "adf3c882f1e07733e76f503d3f4876c770aeb8eb4ff7161be895f27a1c91d45e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        165,
+        229,
+        261,
+        247
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_83823750_q2",
+      "page_id": "83823750",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "November 11, 1997"
+      ],
+      "answer_sha256": "d0529566214d00a76df053a498874574828973c1b22869465f255b9dd0d969e6",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a4d2f180f56357a052896c9b000277a9bb00c3d820335fe8a1b0b1a5b5032c81",
+      "image_sha256": "1377c40642dddce6fe00c5b8fad6bc991204b474d7f06ad223725f7e31e7923d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        454,
+        184,
+        578,
+        201
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_83823750_q3",
+      "page_id": "83823750",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Robert H. Shaw, Esq."
+      ],
+      "answer_sha256": "36d56da901b5d2ee057fcceff36494a3dde02d429d12b55eded1a487fde97e59",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a4d2f180f56357a052896c9b000277a9bb00c3d820335fe8a1b0b1a5b5032c81",
+      "image_sha256": "1377c40642dddce6fe00c5b8fad6bc991204b474d7f06ad223725f7e31e7923d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        258,
+        184,
+        394,
+        200
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_83996357_q0",
+      "page_id": "83996357",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "KELLI SCRUGGS"
+      ],
+      "answer_sha256": "641dbc3d0f31010d7f39a478ad47cfa1a2d05391996b7a78087a85745d365a6e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "8358b93a54337c7451f328bdc455081af805661655280e1ccb8f62662888d63e",
+      "image_sha256": "73dd220310bfe2b158cc6abad59f6c67a14667a20f65e9c5f8b872d0791af3db",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        140,
+        144,
+        229,
+        161
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_83996357_q1",
+      "page_id": "83996357",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FROM\"?",
+      "question_sha256": "cae85d4971516d3981b63500c5e612adf75affd35c238cd648f2ca052f66f65a",
+      "answers": [
+        "LEONARD JONES"
+      ],
+      "answer_sha256": "b9f0c119a985f14c814c15a1d51ff8241c73543f1b439a6f7edf4e01da943192",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "8358b93a54337c7451f328bdc455081af805661655280e1ccb8f62662888d63e",
+      "image_sha256": "73dd220310bfe2b158cc6abad59f6c67a14667a20f65e9c5f8b872d0791af3db",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        137,
+        173,
+        235,
+        190
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FROM"
+      }
+    },
+    {
+      "sample_id": "official_85240939_q0",
+      "page_id": "85240939",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"NAME\"?",
+      "question_sha256": "65a1c88676f00b86a8268bc799e76a9b51deb311acbee0aa02ada0e39c510072",
+      "answers": [
+        "GEORGE R. TELFORD"
+      ],
+      "answer_sha256": "9d3bda3bab04696a4ec3d9d9c9135a186f509cf931e6961775fc75e350b0143b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a1e66268d7b05e85bf1b7d20ad4fc7ce384318a7a6fa5d68a834c085e6cd08a1",
+      "image_sha256": "6b27fc48fe6805923ad0ffa6eb01a7b9d7d8525833980bc433646902e049698f",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        165,
+        218,
+        322,
+        236
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "NAME"
+      }
+    },
+    {
+      "sample_id": "official_85240939_q1",
+      "page_id": "85240939",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TITLE\"?",
+      "question_sha256": "a0643da66352b4c7cfaa81446e86195df3d7c4ea3c91f9178330704c08bc4ea2",
+      "answers": [
+        "Brand Manager"
+      ],
+      "answer_sha256": "ce332ba1e081123612c06cab57ffe4ea00c39ebced4ec32af797d9945e518535",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a1e66268d7b05e85bf1b7d20ad4fc7ce384318a7a6fa5d68a834c085e6cd08a1",
+      "image_sha256": "6b27fc48fe6805923ad0ffa6eb01a7b9d7d8525833980bc433646902e049698f",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        163,
+        250,
+        283,
+        266
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TITLE"
+      }
+    },
+    {
+      "sample_id": "official_86075409_5410_q0",
+      "page_id": "86075409_5410",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"From\"?",
+      "question_sha256": "8268f8f895af33d729144ff373080c1d78317a7cac9c2c36caa5c2b127dfd350",
+      "answers": [
+        "Lynnette Stevens"
+      ],
+      "answer_sha256": "f16e211e65f51ed4906dcf1f5f4c6e092cd491fec03a2662a9d022665fbffa98",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6b74b2583352af47b664eb37f572ae63a0bf42d808320f1b0d92aef0859f6414",
+      "image_sha256": "86341f813838dbebb8873bf69fdd655160e250cc813a5df63a00aed595051516",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        101,
+        120,
+        177,
+        136
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "From"
+      }
+    },
+    {
+      "sample_id": "official_86075409_5410_q1",
+      "page_id": "86075409_5410",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Kelli Scruggs"
+      ],
+      "answer_sha256": "2d718a21f91507381d56cd750960eb3626bc9b2c8ded7529e4ac915c0c0138c8",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "6b74b2583352af47b664eb37f572ae63a0bf42d808320f1b0d92aef0859f6414",
+      "image_sha256": "86341f813838dbebb8873bf69fdd655160e250cc813a5df63a00aed595051516",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        102,
+        148,
+        162,
+        163
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_86079776_9777_q9",
+      "page_id": "86079776_9777",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date/ Time\"?",
+      "question_sha256": "b1659b31ecdb3ad6d0d7333de219953efb827b3aca3509c4b785d13ae1b712f9",
+      "answers": [
+        "10/30/98 1:46 PM"
+      ],
+      "answer_sha256": "046632af3ce645bb156d932c593500bfa4805f469e51d6f52026afeea5433692",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "5653575c89d07f7bb6d87f25da24170e54001893f15e0777312876a2e8350292",
+      "image_sha256": "b90f2e7b83b0d4d733f71d98e44e85ced95e53469174fb49138f42d7c6058c59",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        180,
+        183,
+        285,
+        198
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date/ Time"
+      }
+    },
+    {
+      "sample_id": "official_86220490_q0",
+      "page_id": "86220490",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"To\"?",
+      "question_sha256": "86dd364d9ce9aac781c33a46b05d753eab170765cde25e458e4a873823303e42",
+      "answers": [
+        "Mike Mozina"
+      ],
+      "answer_sha256": "d0066cc97666afb6535cbfab07d50eea29fe8a04ff4110c0f5ce2e335d24b39b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f5e8a9e185632f5c6691e651f282cda8263daf70a53b152401d9bf65d564523e",
+      "image_sha256": "f434e96df3686a5e1bbe1560f219ca074fe1df4c34f3ff7fb8436bca155eb937",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        271,
+        260,
+        354,
+        277
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "To"
+      }
+    },
+    {
+      "sample_id": "official_86220490_q1",
+      "page_id": "86220490",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Firm\"?",
+      "question_sha256": "3db68ec2d52d8b773a3c85446e165c684fd5a2fae6c4c43cda6d42c3eed66bf1",
+      "answers": [
+        "MSA"
+      ],
+      "answer_sha256": "04fef4a7323d2fcbada6391889ce7e6249e0cb110a2f392dfde5d430c348c3e9",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f5e8a9e185632f5c6691e651f282cda8263daf70a53b152401d9bf65d564523e",
+      "image_sha256": "f434e96df3686a5e1bbe1560f219ca074fe1df4c34f3ff7fb8436bca155eb937",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        270,
+        282,
+        304,
+        297
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Firm"
+      }
+    },
+    {
+      "sample_id": "official_86230203_0206_q1",
+      "page_id": "86230203_0206",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "K. A. Sparrow"
+      ],
+      "answer_sha256": "75453de5fa40603462c5dc87f72aa669e04603711e19a920bdb7861e455bfb4f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "653074ca62720620ffac68561f3ca2fce3a7b114a716ac9319e759312620ba2c",
+      "image_sha256": "2bf101f2b3a96e1383089d2a6c9ff02a7bdb41486a7dd08775389c628cbc043e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        138,
+        138,
+        216,
+        151
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_86230203_0206_q48",
+      "page_id": "86230203_0206",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DEC 13\"?",
+      "question_sha256": "968fdca1d35888cb0069dfde108380ef91fd83e7e9585693d66b38e17a3ff91c",
+      "answers": [
+        "X"
+      ],
+      "answer_sha256": "4b68ab3847feda7d6c62c1fbcbeebfa35eab7351ed5e78f4ddadea5df64b8015",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "653074ca62720620ffac68561f3ca2fce3a7b114a716ac9319e759312620ba2c",
+      "image_sha256": "2bf101f2b3a96e1383089d2a6c9ff02a7bdb41486a7dd08775389c628cbc043e",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        518,
+        162,
+        531,
+        172
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DEC 13"
+      }
+    },
+    {
+      "sample_id": "official_86236474_6476_q0",
+      "page_id": "86236474_6476",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "Mrs. K. A. Sparrow"
+      ],
+      "answer_sha256": "8bbd98f939e666df9ab2eb81a32091afe28a9c928bc0b9858f06786186dcea80",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "2bc616398348a4889fc8cd659b6a59555882f6f10cfd20ea82adc97e795d4b6f",
+      "image_sha256": "876e46b09c9f9da36ca2f6439c4b1791bd313181e88e4094d6258fe96c2a7c93",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        124,
+        102,
+        244,
+        122
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_86236474_6476_q6",
+      "page_id": "86236474_6476",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"JUNE7\"?",
+      "question_sha256": "9ff434d168ec38b92e66679acda8c2ac372f5a742c050a7fdeca8a4bee10672c",
+      "answers": [
+        "☑"
+      ],
+      "answer_sha256": "5e0282733b9362c2934e352365960847fbaf53510031df6c042b038077b6a7d5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "2bc616398348a4889fc8cd659b6a59555882f6f10cfd20ea82adc97e795d4b6f",
+      "image_sha256": "876e46b09c9f9da36ca2f6439c4b1791bd313181e88e4094d6258fe96c2a7c93",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        616,
+        138,
+        638,
+        155
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "JUNE7"
+      }
+    },
+    {
+      "sample_id": "official_86244113_q5",
+      "page_id": "86244113",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"NOTE\"?",
+      "question_sha256": "18da65c44a0c259c11e6768ec38377fef35cd7b3139cbffabb105fc078b9c76d",
+      "answers": [
+        "REPORT STYLE INVENTORY ONLY. SUBMIT REPORT ONLY IF STYLE IS STILL ON HAND IN THIS ACCOUNT."
+      ],
+      "answer_sha256": "bb67ce7838e5d07d5edbb5dfdce0a50dfae4aedddf27f9554841b58229e6abe5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "7cf483028b662952d43a7e1b3049b6311ce5691c8e9c75b05496e7c433ad7632",
+      "image_sha256": "3058c3f1d2c4b6a5ac988b36f3a58ce532e9efb4fe7b6386b1fdd2ebba995d74",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        85,
+        588,
+        504,
+        630
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "NOTE"
+      }
+    },
+    {
+      "sample_id": "official_86244113_q8",
+      "page_id": "86244113",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"CC\"?",
+      "question_sha256": "d63cc9660299e79b775438ee436e8b955ca1ae5b8a18a66a6f63c5c51773a93e",
+      "answers": [
+        "REGIONAL SALES MANAGER, ALL DIVISIONS SERVICED BY THIS ACCOUNT."
+      ],
+      "answer_sha256": "084491720be5cf9079b3ae99680f6d81dd0db8f4212aa2777a46d4e3e2b697a3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "7cf483028b662952d43a7e1b3049b6311ce5691c8e9c75b05496e7c433ad7632",
+      "image_sha256": "3058c3f1d2c4b6a5ac988b36f3a58ce532e9efb4fe7b6386b1fdd2ebba995d74",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        115,
+        642,
+        563,
+        657
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "CC"
+      }
+    },
+    {
+      "sample_id": "official_86263525_q13",
+      "page_id": "86263525",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DEPARTMENT NAME\"?",
+      "question_sha256": "0c9b7802c97beb6920d942fd5eb63507187c61b7bdd30262a2064eb6ad66190a",
+      "answers": [
+        "SCIENCE & TECHNOLOGY"
+      ],
+      "answer_sha256": "de68dd54fdba4969f3d71fe564fa0723c37f365a3d49dad0ef69147aa8e6f814",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "4d02241da42fa522fc8bb004e92017dd2dbb132fa438134c2868ef99eee58368",
+      "image_sha256": "3b71346e7f53a5b40684d3a9cc3a0d8d33c8cb4a727cd9649bc88378a375860c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        321,
+        133,
+        507,
+        153
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DEPARTMENT NAME"
+      }
+    },
+    {
+      "sample_id": "official_86263525_q15",
+      "page_id": "86263525",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"COST CENTER NUMBER\"?",
+      "question_sha256": "74a72c009f4a37d95e204f8e42f70a4945cebe7bd419b5b000f0cd7c0b8b9d84",
+      "answers": [
+        "141"
+      ],
+      "answer_sha256": "2c7d5490e6050836f8f2f0d496b1c8d6a38d4ffac2b898e6e77751bdcd20ebf5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "4d02241da42fa522fc8bb004e92017dd2dbb132fa438134c2868ef99eee58368",
+      "image_sha256": "3b71346e7f53a5b40684d3a9cc3a0d8d33c8cb4a727cd9649bc88378a375860c",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        359,
+        179,
+        390,
+        197
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "COST CENTER NUMBER"
+      }
+    },
+    {
+      "sample_id": "official_86328049_8050_q28",
+      "page_id": "86328049_8050",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Telecopier Nos.\"?",
+      "question_sha256": "84802463f1e758b74530e0084c40195d858881947f547cb5e24acc003d5afe3b",
+      "answers": [
+        "(804) 788- 8218 (804) 788- 8219 (804) 788- 8669"
+      ],
+      "answer_sha256": "18f751eb2cb1b9e47af61512fe6888d82ca78c908dcda0af397d452932e0f159",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "320512fda7a1b8e1ce32b66a7048f9a91366b2ec422188d3abf5d6b17f0840c6",
+      "image_sha256": "f953814ca3d0045e6026cf49ce3c20ca6a25ae45b282f2408e2fdcc40c7880b0",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        531,
+        193,
+        625,
+        238
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Telecopier Nos."
+      }
+    },
+    {
+      "sample_id": "official_86328049_8050_q34",
+      "page_id": "86328049_8050",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FAX NOc.\"?",
+      "question_sha256": "bf3856e7d8c0ca807ed3bbee8c17042b8a63199ea1f32c2fef41c25a7600b907",
+      "answers": [
+        "415- 772- 6268"
+      ],
+      "answer_sha256": "2d3ae0f9b3989106500c5c1a79e30b6aeb31481fd787e22dc98de9cb0ac49abc",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "320512fda7a1b8e1ce32b66a7048f9a91366b2ec422188d3abf5d6b17f0840c6",
+      "image_sha256": "f953814ca3d0045e6026cf49ce3c20ca6a25ae45b282f2408e2fdcc40c7880b0",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        233,
+        405,
+        322,
+        422
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FAX NOc."
+      }
+    },
+    {
+      "sample_id": "official_87086073_q1",
+      "page_id": "87086073",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "August 14, 1990"
+      ],
+      "answer_sha256": "4c0957b0734be2d8996dc63c84eff91df40ae80887e47982a3455b5eef5d3a1e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "4842894d21db45950a3510c9d5accb76c8c6e0267ade54b7ce2ae71f3d0081af",
+      "image_sha256": "68a3843834c4b0ff1fc5f95eb65988394cfda6658e9d6f6f649bdb8a3f53b67b",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        522,
+        135,
+        630,
+        159
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_87086073_q19",
+      "page_id": "87086073",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"COMPOUND NAME\"?",
+      "question_sha256": "f13f9417cd5eb6a1319c3d11cf6f2a1f5e1a16201d311a08d0faef6c3d73e072",
+      "answers": [
+        "Vanitrope"
+      ],
+      "answer_sha256": "741679ea7256d4a8833f298b6eeefa741c5e7817dadeb74be57099e46dc7d8ad",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "4842894d21db45950a3510c9d5accb76c8c6e0267ade54b7ce2ae71f3d0081af",
+      "image_sha256": "68a3843834c4b0ff1fc5f95eb65988394cfda6658e9d6f6f649bdb8a3f53b67b",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        115,
+        186,
+        182,
+        204
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "COMPOUND NAME"
+      }
+    },
+    {
+      "sample_id": "official_87093315_87093318_q0",
+      "page_id": "87093315_87093318",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "3/14/90"
+      ],
+      "answer_sha256": "0f5688924211625df41d60eb5b3b7df3507ba133fb694764e39c9e78e711f019",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a5df35f9b78d24aff3ca8a104a6fabc0fb096c33aed308ea58206d40109576d3",
+      "image_sha256": "022aba18cf3a42e1ab96a6b38e5695954da7e7fdedeae4198e5e7804f5370abe",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        520,
+        30,
+        570,
+        49
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_87093315_87093318_q64",
+      "page_id": "87093315_87093318",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Sample No.\"?",
+      "question_sha256": "4768d64b3c05f59f3084f1c70a6daf344df78fed1a8c5bd82a58b3f3b046ba67",
+      "answers": [
+        "1194- 90"
+      ],
+      "answer_sha256": "1bcab3196b6b9665076e0420d63ec8648a7a6439e86b8dbd304bb27afc16dc0f",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "a5df35f9b78d24aff3ca8a104a6fabc0fb096c33aed308ea58206d40109576d3",
+      "image_sha256": "022aba18cf3a42e1ab96a6b38e5695954da7e7fdedeae4198e5e7804f5370abe",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        398,
+        46,
+        450,
+        62
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Sample No."
+      }
+    },
+    {
+      "sample_id": "official_87125460_q10",
+      "page_id": "87125460",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"STUDY NAME\"?",
+      "question_sha256": "04a32c506905145581abc37085f70ff53f6e82b05b396149ff31eda1e6dc3783",
+      "answers": [
+        "Induction of Hepatic Enzymes in rats (B202)"
+      ],
+      "answer_sha256": "ba561b411b3654c2d70c479fe6fb2d8bfa993020c352900f4a6809f839e9d315",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "1ce2acf1eada2a4743cde6d01ef70a88b2d2e6ea83d8887f30df76306ee6b112",
+      "image_sha256": "81ce083994804b00f27bd6f73795f4bdc08227f4166298dc2c3e4088e95ed5fa",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        177,
+        152,
+        492,
+        175
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "STUDY NAME"
+      }
+    },
+    {
+      "sample_id": "official_87125460_q12",
+      "page_id": "87125460",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"STUDY NUMBER\"?",
+      "question_sha256": "78fde84762685b9581e50f4badd58e9112833377e724e1de05f6f8b067267a65",
+      "answers": [
+        "I- 7016. 401"
+      ],
+      "answer_sha256": "d5c02563b3ce6915706d86a91c55df482b194a678acda7a1119790315faf933a",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "1ce2acf1eada2a4743cde6d01ef70a88b2d2e6ea83d8887f30df76306ee6b112",
+      "image_sha256": "81ce083994804b00f27bd6f73795f4bdc08227f4166298dc2c3e4088e95ed5fa",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        191,
+        183,
+        264,
+        203
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "STUDY NUMBER"
+      }
+    },
+    {
+      "sample_id": "official_87137840_q14",
+      "page_id": "87137840",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TA #\"?",
+      "question_sha256": "5a3ad606374f61287fb81db706acd6e274ac43fd3b4ee70ab08143dda5f546ac",
+      "answers": [
+        "T07281A"
+      ],
+      "answer_sha256": "868eadc544842863ea26dbc2f9d2c364dc3ae6c700eaa974ca88e24e034503d7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9996ef7b2a42a58301554cdac26ac794b1b418084f9a4ba16c0d2be1e7280d30",
+      "image_sha256": "8ee7c8423434db193185a4bdaefabf614b7f0bc3886495f00e7fc5a8eb9d7d8d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        201,
+        148,
+        255,
+        166
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TA #"
+      }
+    },
+    {
+      "sample_id": "official_87137840_q15",
+      "page_id": "87137840",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"SPONSOR'S NAME\"?",
+      "question_sha256": "d58843b83512a66a9f0071b4f94692d0d5a7cd31ee0c3bfec3366d79bfbb29e7",
+      "answers": [
+        "Lorillard"
+      ],
+      "answer_sha256": "d665162f3671fef553a834770a9ec735b8f70fe1b404aea4aba71d8ae1925ec7",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "9996ef7b2a42a58301554cdac26ac794b1b418084f9a4ba16c0d2be1e7280d30",
+      "image_sha256": "8ee7c8423434db193185a4bdaefabf614b7f0bc3886495f00e7fc5a8eb9d7d8d",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        272,
+        190,
+        340,
+        208
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "SPONSOR'S NAME"
+      }
+    },
+    {
+      "sample_id": "official_87147607_q0",
+      "page_id": "87147607",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"VENDOR\"?",
+      "question_sha256": "478c42a03817493f0024ccde2d19219709a3e194bce284894dd7fd46f70fcbe3",
+      "answers": [
+        "Piedmont Research Laboratory 2748 Patterson Ave., Greensboro,"
+      ],
+      "answer_sha256": "c074099e2051d7dd2fbd59254f9c4291239ad8196f4c5a4b155f475d29b98fea",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "1fef1fda24334ac269be7b188087164b40f58d9685eba104072df7325ec064f3",
+      "image_sha256": "c105a201fd4d6fd7f5504cb983123281adcf3f8b5d07763e6f3dd533bc817fb7",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        46,
+        84,
+        563,
+        103
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "VENDOR"
+      }
+    },
+    {
+      "sample_id": "official_87147607_q9",
+      "page_id": "87147607",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"DATE\"?",
+      "question_sha256": "4ff6d9dba5d83106d3573541744afccb19d9df2aa42e6932d468a364d73fd488",
+      "answers": [
+        "April 19, 1988"
+      ],
+      "answer_sha256": "3c6f10ac826e378bcb8ea2c7f6e6479558b3aa75aaf1b08ee0ee2a4421586b66",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "1fef1fda24334ac269be7b188087164b40f58d9685eba104072df7325ec064f3",
+      "image_sha256": "c105a201fd4d6fd7f5504cb983123281adcf3f8b5d07763e6f3dd533bc817fb7",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        581,
+        56,
+        701,
+        71
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "DATE"
+      }
+    },
+    {
+      "sample_id": "official_87332450_q31",
+      "page_id": "87332450",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Advance Registration Fee\"?",
+      "question_sha256": "8098fe0912463fb82b7e0642e6f45c895c1a50cdef25178173338657dcdc6673",
+      "answers": [
+        "$135 00"
+      ],
+      "answer_sha256": "e4d0a867b4fe2cc9774e364ba64d750cafb8632338b2015532e46b5015507765",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "33ede7527f27d4cf61bc7e7abd4a3e2381c92dfe2fc5cc305c151643e0c06ad6",
+      "image_sha256": "8d422ed28d869d94b3ae5f4a99d285a854105eb6ff1b7128164625c6fa107692",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        427,
+        486,
+        473,
+        500
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Advance Registration Fee"
+      }
+    },
+    {
+      "sample_id": "official_87332450_q34",
+      "page_id": "87332450",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Late Registration Fee\"?",
+      "question_sha256": "a780690e4e9185f93b1c0a839c0fde3afcb961a87cd5f7c5c0143333440e030c",
+      "answers": [
+        "$150 00"
+      ],
+      "answer_sha256": "63860889aa9281e942c625d9944f06b4963aea1ebd79f9abd4fb090f653b9f45",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "33ede7527f27d4cf61bc7e7abd4a3e2381c92dfe2fc5cc305c151643e0c06ad6",
+      "image_sha256": "8d422ed28d869d94b3ae5f4a99d285a854105eb6ff1b7128164625c6fa107692",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        427,
+        501,
+        475,
+        516
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Late Registration Fee"
+      }
+    },
+    {
+      "sample_id": "official_87428306_q12",
+      "page_id": "87428306",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"LRC FILE NUMBER\"?",
+      "question_sha256": "7ae86666b88090aeb62aae8fd9518dbcf05c15ab3b7acf9e4960268ec91c9b4d",
+      "answers": [
+        "A221"
+      ],
+      "answer_sha256": "7346dc0ae086eeb052e6e1d85ec3077bc2fb9ffed164da2290fac0b92271875b",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "b547289b7f152d72f315fd6144556825fa94e751ea790638cccde95cb29fca82",
+      "image_sha256": "5f55debe7ad838995715171cfc31efd3471ff3ad91228d7040cb135699da43f1",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        127,
+        162,
+        158,
+        173
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "LRC FILE NUMBER"
+      }
+    },
+    {
+      "sample_id": "official_87428306_q14",
+      "page_id": "87428306",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"PHYSICAL STATE\"?",
+      "question_sha256": "490f64eb060d869c1fb6dddb1ccc65ace54ebcc7bfbb0bdde4f048157219ebcc",
+      "answers": [
+        "A crystalline solid at room temperature which melts at > 56 C."
+      ],
+      "answer_sha256": "fd41c87b37e68dbedee37a4aac8b3c141e18ffc5e34b1ad70d0bc1bfd7c5e06e",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "b547289b7f152d72f315fd6144556825fa94e751ea790638cccde95cb29fca82",
+      "image_sha256": "5f55debe7ad838995715171cfc31efd3471ff3ad91228d7040cb135699da43f1",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        128,
+        184,
+        547,
+        202
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "PHYSICAL STATE"
+      }
+    },
+    {
+      "sample_id": "official_87528321_q35",
+      "page_id": "87528321",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"RFC\"?",
+      "question_sha256": "095f411dc23755ebf06937fa7aef10fe76bf667ef7e479850e26680598771a24",
+      "answers": [
+        "880029"
+      ],
+      "answer_sha256": "7c1a46bb015ae53715b03485c9cb9e586c38532bd274292fc3344f446e5fef2c",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "cc2f184ca2ecd4dec30c7464f242882b9ecc6aeae2c1acb1031321d5c87c9c60",
+      "image_sha256": "64c4e9d3e906c4c050746d4a4fd5574a8c006e46f8c61b0f14696451b67d25ee",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        678,
+        24,
+        724,
+        36
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "RFC"
+      }
+    },
+    {
+      "sample_id": "official_87528321_q67",
+      "page_id": "87528321",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date Prepared\"?",
+      "question_sha256": "61505a14dc8c4c17eae603b64bb2f7b8bb7acd2a89069c41c4d88fb8f56e4e92",
+      "answers": [
+        "8-17-88"
+      ],
+      "answer_sha256": "40b6575561b29e1c65c72244dc1ffae3f6cb85504bc7b267e43439682a267f66",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "cc2f184ca2ecd4dec30c7464f242882b9ecc6aeae2c1acb1031321d5c87c9c60",
+      "image_sha256": "64c4e9d3e906c4c050746d4a4fd5574a8c006e46f8c61b0f14696451b67d25ee",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        455,
+        71,
+        517,
+        80
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date Prepared"
+      }
+    },
+    {
+      "sample_id": "official_87528380_q2",
+      "page_id": "87528380",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"FOR\"?",
+      "question_sha256": "5f6559caecb6c3a4f6f32f98b3dde77cb74799ed6c5154f886742e4372e53d74",
+      "answers": [
+        "Metal \"Pack\" Plaque"
+      ],
+      "answer_sha256": "062c76ce9f60a252342b31406454fc0a64bf08eb55a36dc2f86477af90b78525",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "04af3482aecc21b1b66d942fa4315f9d5a2e367f31a16eafd90011a54340d21d",
+      "image_sha256": "5f4676b7c7aa118fa9078963a42d335b94cd4c6b83765b143875993e66389d32",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        485,
+        207,
+        653,
+        225
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "FOR"
+      }
+    },
+    {
+      "sample_id": "official_87528380_q4",
+      "page_id": "87528380",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "Lorillard Corporation"
+      ],
+      "answer_sha256": "8fb372df8d7fd8f7a46de5e71e10fa243d7f974a64acf3fe5261c3b412e1e2d0",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "04af3482aecc21b1b66d942fa4315f9d5a2e367f31a16eafd90011a54340d21d",
+      "image_sha256": "5f4676b7c7aa118fa9078963a42d335b94cd4c6b83765b143875993e66389d32",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        105,
+        211,
+        286,
+        229
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_87594142_87594144_q21",
+      "page_id": "87594142_87594144",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"1. PRINCIPAL INVESTIGATOR NAME, TITLE, TELEPHONE # AND MAILING ADDRESS.\"?",
+      "question_sha256": "becd4835e3543e54d7bc2e1b717a839ca9546bd81f41357873aee74dec2f0720",
+      "answers": [
+        "Steven R. Kleeberger, Ph. D."
+      ],
+      "answer_sha256": "1e43ec9a29b67279b93b522cbed516f943c59082ff3f92fefa5954bcaca460d0",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "445c4e59af9ac2b3c788fe6f4cabbf4adc7f854ec082716086d64d916e0e1ed1",
+      "image_sha256": "9276d2ad7484d4b41913cc6fc6d01bd24d905a6577d824b5b0162602ab60b3e0",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        108,
+        180,
+        301,
+        197
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "1. PRINCIPAL INVESTIGATOR NAME, TITLE, TELEPHONE # AND MAILING ADDRESS."
+      }
+    },
+    {
+      "sample_id": "official_87594142_87594144_q62",
+      "page_id": "87594142_87594144",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"(a) TITLE\"?",
+      "question_sha256": "4823a6ddf7631c87511ad5b6c0539f5657959c02ec7783f7584378826f8c2a0d",
+      "answers": [
+        "Associate Professor"
+      ],
+      "answer_sha256": "11ad1febc4d182d48caee610352b74351674cc75d69e577a14a3c65353e723c3",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "445c4e59af9ac2b3c788fe6f4cabbf4adc7f854ec082716086d64d916e0e1ed1",
+      "image_sha256": "9276d2ad7484d4b41913cc6fc6d01bd24d905a6577d824b5b0162602ab60b3e0",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        370,
+        180,
+        507,
+        196
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "(a) TITLE"
+      }
+    },
+    {
+      "sample_id": "official_89856243_q2",
+      "page_id": "89856243",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Date\"?",
+      "question_sha256": "e5d9ed3d3c3aef155ffc30ac3eb649ff2afff408277517ad1f7d5c715d0638e0",
+      "answers": [
+        "October 17, 1979"
+      ],
+      "answer_sha256": "989cc8bbcc2862277334ebe808969700db0fa9e8a33bc966d1be631cb85ce0f9",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f96b4b9f7bc0baaa3afdd49f9396386cfaa4455c16cbd5f1595b64f06d1d7d5c",
+      "image_sha256": "b6800548219d8d8d06cb316bb76ebe48a3f948e6a28738f99e6851a74670e1ea",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        607,
+        21,
+        719,
+        40
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Date"
+      }
+    },
+    {
+      "sample_id": "official_89856243_q26",
+      "page_id": "89856243",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"PROJECT TITLE\"?",
+      "question_sha256": "8e2f1fbbd4414fa2f528bf43ec1ae28fe7048afc024b916ead03c25d278e9c45",
+      "answers": [
+        "Triumph Disaster Check Study"
+      ],
+      "answer_sha256": "ab4659df081c423af6a8d70a640f6069c1460145528da42fcacfd2471a31e7e5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "f96b4b9f7bc0baaa3afdd49f9396386cfaa4455c16cbd5f1595b64f06d1d7d5c",
+      "image_sha256": "b6800548219d8d8d06cb316bb76ebe48a3f948e6a28738f99e6851a74670e1ea",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        399,
+        111,
+        594,
+        126
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "PROJECT TITLE"
+      }
+    },
+    {
+      "sample_id": "official_91814768_91814769_q14",
+      "page_id": "91814768_91814769",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"Final\"?",
+      "question_sha256": "7f03fdce36d0f634ef85806279c5c642beef9cdc08081e11a15c394ae163d207",
+      "answers": [
+        "☑"
+      ],
+      "answer_sha256": "5e0282733b9362c2934e352365960847fbaf53510031df6c042b038077b6a7d5",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "df2de9ca4ecc27fe7f0f573e743d1869af6351cf6f0c63fea593d7da3bff6f09",
+      "image_sha256": "546d810bd75620737ea70ae5b95ed1d6f70a869976ea2efd9fd84e5536ca7930",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        580,
+        240,
+        593,
+        248
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "Final"
+      }
+    },
+    {
+      "sample_id": "official_91814768_91814769_q22",
+      "page_id": "91814768_91814769",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"File with\"?",
+      "question_sha256": "2b973ddf3416c5f674f1264b6888c8718ce1157936551185b9ba8bc00f146ca3",
+      "answers": [
+        "Director, Office of Campaign & Political Finance One Ashburton Place, Boston, MA 02108"
+      ],
+      "answer_sha256": "ebf2b22f883778729518d971c774faecb4419d798a8dd9fe8a60b285fd33b848",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "df2de9ca4ecc27fe7f0f573e743d1869af6351cf6f0c63fea593d7da3bff6f09",
+      "image_sha256": "546d810bd75620737ea70ae5b95ed1d6f70a869976ea2efd9fd84e5536ca7930",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        110,
+        175,
+        338,
+        222
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "File with"
+      }
+    },
+    {
+      "sample_id": "official_92380595_q2",
+      "page_id": "92380595",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "LORILLARD, INC. ONE PARK AVENUE 18TH FL NEW YORK, N. Y. 10016"
+      ],
+      "answer_sha256": "6864a4ff4f59dd6b028a82df0c3a936305abdb353cae632fe382e50b3b05d414",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "b8a1e69d0472d855f9c2e0ba6d0ae8522d77e64175eebf2224de07759daaa5b3",
+      "image_sha256": "fc62480d0e3a76fc58827ca33536a2d380ecb3a7e586d8b84977b73482f20627",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        87,
+        180,
+        254,
+        225
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_92380595_q40",
+      "page_id": "92380595",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"MOTOR CARRIER\"?",
+      "question_sha256": "0e394248394b1297be21272f241d36cffc24b048143fe74c4a62bc409bd12767",
+      "answers": [
+        "x"
+      ],
+      "answer_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "b8a1e69d0472d855f9c2e0ba6d0ae8522d77e64175eebf2224de07759daaa5b3",
+      "image_sha256": "fc62480d0e3a76fc58827ca33536a2d380ecb3a7e586d8b84977b73482f20627",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        546,
+        240,
+        556,
+        255
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "MOTOR CARRIER"
+      }
+    },
+    {
+      "sample_id": "official_93106788_q0",
+      "page_id": "93106788",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"TO\"?",
+      "question_sha256": "0708da5438565f7ba64cdbecf8b812ce88afca725a605e4d4549084b33d14ce1",
+      "answers": [
+        "ESSENCE 1500 BROADWAY NEW YORK, NY 10036"
+      ],
+      "answer_sha256": "c10c18b26828b1c2806d8e71b9fb97ec515ffb343541b00d8cd0bb53f7d5f956",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "833d9fc6e81c6abf7382c2801883ec5be54a31812e3ea5354c0e94927786c528",
+      "image_sha256": "6a2e45d3ef918db7dc9ec155cafc1a3e0d318fef62abecbd8142bd7385397919",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        156,
+        196,
+        259,
+        236
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "TO"
+      }
+    },
+    {
+      "sample_id": "official_93106788_q3",
+      "page_id": "93106788",
+      "dataset_name": "FUNSD:official",
+      "dataset_revision": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "split": "test",
+      "language": "en",
+      "language_code": "en",
+      "script_type": "monolingual_latin",
+      "question_type": "field_extraction",
+      "question": "What is the value of \"ADVERTISER\"?",
+      "question_sha256": "a7c3a632e9faa126bd4301304162310dd6d4b7fc409ff62d089f245a1240b811",
+      "answers": [
+        "LORILLARD"
+      ],
+      "answer_sha256": "4d765abedf194852489a56fb1b51c74edb721cee7c368146bd3cb891df5452ad",
+      "is_unanswerable": false,
+      "oracle_text_sha256": "833d9fc6e81c6abf7382c2801883ec5be54a31812e3ea5354c0e94927786c528",
+      "image_sha256": "6a2e45d3ef918db7dc9ec155cafc1a3e0d318fef62abecbd8142bd7385397919",
+      "supports_text_oracle": true,
+      "supports_layout_oracle": true,
+      "answer_bbox": [
+        536,
+        223,
+        590,
+        233
+      ],
+      "metadata": {
+        "pairing": "official_linking",
+        "field_label": "ADVERTISER"
+      }
+    }
+  ]
+}

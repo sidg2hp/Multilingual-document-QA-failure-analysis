@@ -51,6 +51,10 @@ def render_review(result, previews):
                 f'<a class="finding" href="#{anchor}"><b>{escape(candidate["value"])}</b>'
                 f"<small>Page {candidate['page']} &nbsp;·&nbsp; OCR {candidate['confidence']:.0f}/100</small></a>"
             )
+            if candidate.get("review_reason"):
+                links.append(f'<small>{escape(candidate["review_reason"])}</small>')
+            if candidate.get("suggested_value"):
+                links.append(f'<small>Suggested value {escape(candidate["suggested_value"])}</small>')
         findings.append(
             f'<div class="item"><h3>{label}</h3><small>{escape(item["status"].capitalize())}</small>'
             + "".join(links)

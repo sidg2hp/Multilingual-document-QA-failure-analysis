@@ -1,5 +1,7 @@
 # Laptop evaluation, 6 December 2026
 
+> The [follow-up validation](followup_validation.md) found coordinate and label defects in the legacy FUNSD pilot. Use that audit and the official-link pilot for layout analysis.
+
 ## Multilingual OCR
 
 The evaluation used all 30 locally cached IndicVisionBench OCR test pages, three per language. Tesseract 5.5.4 ran on CPU with a separate pinned language model for each language. Mean character error rate was 20.1%, mean word error rate was 46.9%, and OCR took an average of 0.92 seconds per page on this laptop. These are arithmetic means of per-page scores. The time includes OCR engine initialization and image decoding and excludes scoring and model downloads.

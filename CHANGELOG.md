@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Propose adjacent or below-label values with a review flag and keep reviewed corrections alongside the original OCR evidence.
+- Flag malformed GSTIN values and suggest character substitutions for numeric positions.
+- Convert normalized FUNSD coordinates to pixels and support the original dataset's official links.
+- Add real receipt, extended multilingual OCR, and perturbation sensitivity measurements.
+
 ## 0.2.0
 
 - Extract printed text from images, multi-page PDFs and TIFFs with eleven pinned Tesseract language packs. Export page coordinates and review field candidates in a self-contained HTML file.
