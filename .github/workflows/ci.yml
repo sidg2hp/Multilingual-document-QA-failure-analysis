@@ -47,3 +47,29 @@ jobs:
       - run: python -m pip install -e ".[dev,local-ocr]"
       - run: doc-ocr setup eng
       - run: python -m pytest tests/test_document_ocr.py -q
+  distributions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the source archive and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Verify installed entry point outside the checkout
+        run: |
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          doc-ocr --help
+          python -c "from importlib.resources import files; assert files('scripts').joinpath('win_ocr.ps1').is_file()"
+      - name: Upload release candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error

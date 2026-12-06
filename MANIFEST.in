@@ -1,0 +1,5 @@
+include CITATION.cff REPRODUCE.md CHANGELOG.md
+include examples/invoice.pdf
+recursive-include configs *.yaml
+recursive-include manifests *.json
+exclude manifests/smoke_*.json
