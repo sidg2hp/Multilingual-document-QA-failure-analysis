@@ -145,10 +145,7 @@ def test_cloze_fallback_for_prose_pages() -> None:
     row = {
         "id": "ocr_prose",
         "image": _image(),
-        "text": (
-            "भारत का संविधान देश का सर्वोच्च विधान है। "
-            "यह संविधान सभा द्वारा तैयार किया गया था।"
-        ),
+        "text": ("भारत का संविधान देश का सर्वोच्च विधान है। यह संविधान सभा द्वारा तैयार किया गया था।"),
         "language": "Hindi",
     }
     page = sample_from_indic_ocr_row(row)
@@ -181,9 +178,7 @@ def test_manifest_roundtrip_and_stratification(tmp_path: Path) -> None:
     assert loaded["content_sha256"] == manifest["content_sha256"]
 
     selected = filter_samples_by_manifest(items, loaded)
-    assert [item.sample_id for item in selected] == sorted(
-        item.sample_id for item in items
-    )
+    assert [item.sample_id for item in selected] == sorted(item.sample_id for item in items)
 
     with pytest.raises(ValueError):
         build_manifest([items[0], items[0]], str(tmp_path / "duplicate.json"))
@@ -195,3 +190,44 @@ def test_manifest_roundtrip_and_stratification(tmp_path: Path) -> None:
     items[0].question += " edited"
     with pytest.raises(ValueError, match="question_sha256"):
         filter_samples_by_manifest(items, loaded)
+
+
+def test_funsd_normalized_box_projects_into_page_pixels():
+    row = {
+        "id": "normalized",
+        "image": Image.new("RGB", (400, 200)),
+        "words": ["Date:", "01/02/2024"],
+        "ner_tags": [3, 5],
+        "bboxes": [[100, 200, 200, 300], [400, 200, 800, 300]],
+    }
+    (sample,) = samples_from_funsd_row(row)
+    assert sample.answer_bbox.to_tuple() == (160, 40, 320, 60)
+
+
+def test_official_funsd_reads_links_instead_of_geometric_neighbors(tmp_path):
+    from io import BytesIO
+    import json
+    from zipfile import ZipFile
+    from src.data.funsd_official import load_official_funsd
+
+    path = tmp_path / "official.zip"
+    image = BytesIO()
+    _image().save(image, format="PNG")
+    question = {
+        "id": 4,
+        "label": "question",
+        "text": "Date",
+        "box": [10, 10, 25, 25],
+        "linking": [[4, 8]],
+    }
+    distractor = {"id": 5, "label": "answer", "text": "Incorrect", "box": [30, 10, 80, 25]}
+    answer = {"id": 8, "label": "answer", "text": "2024-01-01", "box": [30, 60, 100, 75]}
+    with ZipFile(path, "w") as archive:
+        archive.writestr(
+            "dataset/testing_data/annotations/forms.json",
+            json.dumps({"form": [question, distractor, answer]}),
+        )
+        archive.writestr("dataset/testing_data/images/forms.png", image.getvalue())
+    (sample,) = load_official_funsd(path)
+    assert sample.ground_truth_answers == ["2024-01-01"]
+    assert sample.answer_bbox.to_tuple() == (30, 60, 100, 75)

@@ -40,7 +40,10 @@ def build_indic(max_pages: int, per_group: int, max_items: int = 1) -> List[Docu
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Freeze a stratified probe manifest")
-    parser.add_argument("--mode", choices=["funsd", "indic_ocr"], required=True)
+    parser.add_argument("--mode", choices=["funsd", "funsd_official", "indic_ocr"], required=True)
+    parser.add_argument(
+        "--official-archive", type=Path, default=Path("data/cache/funsd_official/dataset.zip")
+    )
     parser.add_argument("--max-samples", type=int, default=200)
     parser.add_argument("--max-pages", type=int, default=600)
     parser.add_argument("--per-group", type=int, default=100)
@@ -49,6 +52,17 @@ def main() -> None:
 
     if args.mode == "funsd":
         samples = build_funsd(args.max_samples)
+    elif args.mode == "funsd_official":
+        from collections import defaultdict
+        from itertools import islice, zip_longest
+
+        from src.data.funsd_official import load_official_funsd
+
+        by_page = defaultdict(list)
+        for sample in load_official_funsd(args.official_archive):
+            by_page[sample.page_id].append(sample)
+        round_robin = (item for level in zip_longest(*by_page.values()) for item in level if item)
+        samples = list(islice(round_robin, args.max_samples))
     else:
         samples = build_indic(args.max_pages, args.per_group)
     if not samples:

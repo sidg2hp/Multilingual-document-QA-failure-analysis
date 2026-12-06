@@ -411,7 +411,20 @@ def samples_from_funsd_row(
             entities, key=lambda e: (e["bbox"].y0, e["bbox"].x0)  # type: ignore[union-attr]
         )
     )
-    layout_blocks = [entity["bbox"] for entity in entities]  # type: ignore[misc]
+    image = _coerce_image(row.get("image"))
+
+    def in_pixels(box: BoundingBox) -> BoundingBox:
+        if image is None:
+            return box
+        return BoundingBox(
+            x0=box.x0 * image.width / 1000,
+            y0=box.y0 * image.height / 1000,
+            x1=box.x1 * image.width / 1000,
+            y1=box.y1 * image.height / 1000,
+            text=box.text,
+        )
+
+    layout_blocks = [in_pixels(entity["bbox"]) for entity in entities]
 
     doc_id = str(row.get("id") or "funsd")
     page_norm = " ".join(page_text.lower().split())
@@ -444,7 +457,7 @@ def samples_from_funsd_row(
                 question=question,
                 ground_truth_answers=[answer_text],
                 oracle_text=page_text,
-                answer_bbox=answer_entity["bbox"],  # type: ignore[arg-type]
+                answer_bbox=in_pixels(answer_entity["bbox"]),
                 layout_blocks=layout_blocks,
                 page_id=doc_id,
                 dataset_revision=spec.revision,
@@ -452,7 +465,7 @@ def samples_from_funsd_row(
                 supports_text_oracle=True,
                 supports_layout_oracle=True,
                 question_type="field_extraction",
-                image_obj=_coerce_image(row.get("image")),
+                image_obj=image,
                 metadata={
                     "smi": 0.0,
                     "pairing": "derived_spatial_heuristic",
