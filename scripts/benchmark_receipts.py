@@ -26,7 +26,7 @@ def score(candidates, expected):
     return "exact" if normalize(candidates[0]) == normalize(expected) else "wrong"
 
 
-def benchmark(manifest_path, models_dir):
+def benchmark(manifest_path, models_dir, layout="auto"):
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if not manifest["rows"]:
         raise ValueError("Manifest contains no receipt rows")
@@ -36,7 +36,7 @@ def benchmark(manifest_path, models_dir):
         image = manifest_path.parent / row["image"]
         if hashlib.sha256(image.read_bytes()).hexdigest() != row["sha256"]:
             raise ValueError(f"Receipt hash mismatch for {row['id']}")
-        result = extract(image, models_dir, "eng")
+        result = extract(image, models_dir, "eng", layout=layout)
         outcomes = {}
         for field in FIELDS:
             inline = re.compile(r"^\s*" + field + r"\s*[:：]\s*(\S.*)$", re.I)
@@ -58,6 +58,7 @@ def benchmark(manifest_path, models_dir):
         "revision": manifest["revision"],
         "split": manifest["split"],
         "engine": result["engine"],
+        "layout": layout,
         "model_sha256": result["model_sha256"],
         "documents": len(items),
         "counts": counts,
@@ -70,8 +71,9 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--models-dir", type=Path, default=DEFAULT_MODELS)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--layout", choices=("auto", "sparse"), default="auto")
     args = parser.parse_args()
-    result = benchmark(args.manifest, args.models_dir)
+    result = benchmark(args.manifest, args.models_dir, args.layout)
     write_atomic(args.output, json.dumps(result, indent=2) + "\n")
     print(json.dumps(result["counts"], indent=2))
 

@@ -26,7 +26,8 @@ def test_missing_or_modified_pack_fails_offline(tmp_path):
         model_path(tmp_path, "eng")
 
 
-def test_actual_pdf_and_blank_page(tmp_path):
+@pytest.mark.parametrize("layout", ["auto", "sparse"])
+def test_actual_pdf_and_blank_page(tmp_path, layout):
     pytest.importorskip("tesserocr")
     pytest.importorskip("pypdfium2")
     if not (DEFAULT_MODELS / "eng.traineddata").is_file():
@@ -38,7 +39,8 @@ def test_actual_pdf_and_blank_page(tmp_path):
     page.save(
         path, save_all=True, append_images=[Image.new("RGB", page.size, "white")], resolution=150
     )
-    result = extract(path, DEFAULT_MODELS, "eng", ["Invoice", "Date"])
+    result = extract(path, DEFAULT_MODELS, "eng", ["Invoice", "Date"], layout=layout)
+    assert result["layout"] == layout
     assert len(result["pages"]) == 2
     assert not result["pages"][1]["lines"]
     invoice, date = result["fields"]

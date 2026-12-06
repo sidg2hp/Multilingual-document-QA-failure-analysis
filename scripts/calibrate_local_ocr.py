@@ -1,6 +1,8 @@
 """Measure the existing perturbation grid against local reference OCR transcripts."""
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
@@ -23,46 +25,55 @@ FAMILIES = (
 )
 
 
-def run(cache, per_language):
+def measure_page(row, cache):
+    language = row["language"]
+    path = cache / row["image_path"].replace("\\", "/")
+    gold = unicodedata.normalize("NFC", row["text"].strip())
+    with Image.open(path) as source:
+        image = source.convert("RGB")
+    ocr = LocalTesseractEngine()
+    text, engine = ocr.extract_text(image, language)
+    scores = {"clean": cer(text, gold)}
+    for family in FAMILIES:
+        for level in range(1, 6):
+            severity = f"level_{level}"
+            rendition = apply_perturbation(image, family, severity=severity, seed=42)
+            text, _ = ocr.extract_text(rendition, language)
+            scores[f"{family}/{severity}"] = cer(text, gold)
+    print(f"Measured {row['id']}", flush=True)
+    return {
+        "id": row["id"],
+        "language": language,
+        "image_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "reference_sha256": hashlib.sha256(gold.encode()).hexdigest(),
+        "ocr": engine,
+        "cer": scores,
+    }
+
+
+def cer(text, reference):
+    return round(
+        Levenshtein.distance(unicodedata.normalize("NFC", text), reference) / len(reference), 5
+    )
+
+
+def run(cache, per_language, workers):
     rows = (
         json.loads(line) for line in (cache / "rows.jsonl").read_text(encoding="utf-8").splitlines()
     )
     seen = {}
-    records = []
-    ocr = LocalTesseractEngine()
+    selected = []
     for row in rows:
         language = row["language"]
-        if seen.get(language, 0) >= per_language:
-            continue
-        seen[language] = seen.get(language, 0) + 1
-        path = cache / row["image_path"].replace("\\", "/")
-        gold = unicodedata.normalize("NFC", row["text"].strip())
-        with Image.open(path) as source:
-            image = source.convert("RGB")
-        conditions = {"clean": image}
-        for family in FAMILIES:
-            for level in range(1, 6):
-                severity = f"level_{level}"
-                conditions[f"{family}/{severity}"] = apply_perturbation(
-                    image, family, severity=severity, seed=42
-                )
-        scores = {}
-        for condition, rendition in conditions.items():
-            text, engine = ocr.extract_text(rendition, language)
-            scores[condition] = round(
-                Levenshtein.distance(unicodedata.normalize("NFC", text), gold) / len(gold), 5
-            )
-        records.append(
-            {
-                "id": row["id"],
-                "language": language,
-                "image_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                "reference_sha256": hashlib.sha256(gold.encode()).hexdigest(),
-                "ocr": engine,
-                "cer": scores,
-            }
-        )
-        print(f"Measured {row['id']}", flush=True)
+        if seen.get(language, 0) < per_language:
+            seen[language] = seen.get(language, 0) + 1
+            selected.append(row)
+    measure = partial(measure_page, cache=cache)
+    if workers == 1:
+        records = list(map(measure, selected))
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            records = list(pool.map(measure, selected))
     if not records:
         raise ValueError("No calibration pages")
     return {
@@ -82,11 +93,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path("data/cache/indic_ocr"))
     parser.add_argument("--per-language", type=int, default=1)
+    parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.per_language < 1:
-        parser.error("--per-language must be positive")
-    write_atomic(args.output, json.dumps(run(args.cache, args.per_language), indent=2) + "\n")
+    if args.per_language < 1 or args.workers < 1:
+        parser.error("--per-language and --workers must be positive")
+    write_atomic(
+        args.output, json.dumps(run(args.cache, args.per_language, args.workers), indent=2) + "\n"
+    )
 
 
 if __name__ == "__main__":
