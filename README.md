@@ -25,6 +25,8 @@ Start-Process outputs\invoice.html
 
 The example returns invoice number `INV-1042`, total `1450.00` and a missing date. Select a value to highlight its source line. Each JSON candidate includes its page, bounding box in rendered-page pixels and OCR confidence. The HTML embeds the source scans. Field lookup also proposes nearby values when OCR separates a label from its value. Spatial candidates carry a review flag. Repeated candidates remain visible, and malformed GSTIN values show their original text and any format-based suggestion.
 
+For loosely arranged text on a receipt, pass `--layout sparse` to extraction. Check the highlighted candidates against the scan.
+
 To read a Hindi document, run `doc-ocr setup hin` and pass `--language hin` to extraction. Run `doc-ocr setup --help` for all supported language codes. The executable is under `.venv\Scripts` unless you activate the environment.
 
 To save a reviewed value, create a JSON file such as `{"GSTIN": "09ABCDE1234F1Z5"}` and apply it to the extraction. The resulting JSON retains the original candidates and adds a correction to each reviewed field.

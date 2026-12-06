@@ -10,14 +10,16 @@ I evaluated Date and Total on the first 60 rows of the SROIE test split at mirro
 | Date | Layout | 0 | 7 | 53 | 0 |
 | Total | Inline | 1 | 2 | 56 | 1 |
 | Total | Layout | 1 | 9 | 47 | 3 |
+| Date | Layout with sparse-text OCR | 2 | 1 | 57 | 0 |
+| Total | Layout with sparse-text OCR | 5 | 10 | 44 | 1 |
 
-Layout recovered more candidates for Total, with no increase in exact matches. Values inferred from position carry a review flag. The result establishes a baseline for better layout and field validation. The dataset has date and total labels and leaves invoice numbers and Indian GSTIN outside this check.
+Layout with automatic OCR recovered more candidates for Total, with no increase in exact matches. Sparse-text OCR was selected using a separate 20-receipt training split check and was tested on the same 60 test receipts. It increased exact totals from 1 to 5 and still produced 10 wrong totals. [Sparse-text results](receipt_validation_sparse.json) Values inferred from position carry a review flag. The result establishes a baseline for better layout and field validation. The dataset has date and total labels and leaves invoice numbers and Indian GSTIN outside this check.
 
 ## Multilingual OCR
 
 The extended sample has 50 IndicVisionBench pages, five per language, including the 30 original pages. It averaged 23.1% character error, 50.2% word error and 0.91 seconds per page. The small groups ranged from 8.3% character error on Hindi to 59.4% on Malayalam. [Per-page results](indic_extended.json)
 
-A separate sensitivity run used one page per language and all five presets for each of the five image changes. Clean mean character error was 20.9%. Perspective skew raised it to 94.0% by level 3, and JPEG error moved from 27.4% at level 1 to 19.5% at level 2. These settings need further calibration on a disjoint sample before confirmatory use. [Perturbation sensitivity](indic_calibration.json)
+A separate sensitivity run used one page per language and all five presets for each of the five image changes. Clean mean character error was 20.9%. Perspective skew raised it to 94.0% by level 3, and JPEG error moved from 27.4% at level 1 to 19.5% at level 2. The full 50-page calibration run confirmed the issue across 1,300 OCR calls. Clean mean CER was 23.1%. Perspective skew reached 96.3% at level 3. JPEG stayed between 22.6% and 26.1% across all levels. Mild blur and downscale sometimes improved recognition, so the presets are still provisional. Freeze revised parameters against a clear target before confirmatory inference. [10-page check](indic_calibration.json) · [50-page calibration](indic_calibration_50.json)
 
 ## FUNSD question and crop audit
 
@@ -44,11 +46,12 @@ Download the original FUNSD archive from the dataset authors at [FUNSD dataset a
 .\.venv\Scripts\python -m scripts.benchmark_local_ocr --cache data/cache/indic_extended --output outputs/indic_extended.json
 .\.venv\Scripts\python -m scripts.prepare_indic_candidate --exclude-cache data/cache/indic_extended --output-cache data/cache/indic_candidate_500 --manifest outputs/indic_candidate_500.json
 .\.venv\Scripts\python -m pip install rapidfuzz==3.14.7
-.\.venv\Scripts\python -m scripts.calibrate_local_ocr --cache data/cache/indic_ocr --per-language 1 --output outputs/indic_calibration.json
+.\.venv\Scripts\python -m scripts.calibrate_local_ocr --cache data/cache/indic_extended --per-language 5 --workers 6 --output outputs/indic_calibration_50.json
 ```
 
 For receipt reproduction, retrieve the test split at the source revision above. Save the first 60 receipt images under their manifest filenames and place a copy of the manifest beside them. The runner checks image bytes before scoring.
 
 ```powershell
 .\.venv\Scripts\python -m scripts.benchmark_receipts --manifest data/cache/sroie/manifest.json --output outputs/receipt_validation.json
+.\.venv\Scripts\python -m scripts.benchmark_receipts --manifest data/cache/sroie/manifest.json --layout sparse --output outputs/receipt_validation_sparse.json
 ```
