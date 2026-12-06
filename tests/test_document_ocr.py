@@ -89,3 +89,54 @@ def test_review_escapes_source_text_and_links_to_the_correct_page():
     assert "a&amp;b.jpg" in html and "&lt;sample&gt;" in html
     assert "<sample>" not in html
     assert 'href="#p1-line0"' in html and 'id="p1-line0"' in html
+
+
+def test_field_finds_same_row_and_below_values_without_stealing_other_fields():
+    def line(text, box):
+        return {"text": text, "bbox": box, "confidence": 90}
+
+    pages = [
+        {
+            "page": 1,
+            "lines": [
+                line("Total", [10, 10, 65, 30]),
+                line("$14.00", [230, 11, 295, 31]),
+                line("Date:", [10, 55, 60, 75]),
+                line("Customer:", [160, 55, 260, 75]),
+                line("2026-11-01", [11, 81, 110, 101]),
+                line("Jane", [162, 81, 200, 101]),
+            ],
+        }
+    ]
+    (total,) = find_field("Total", pages)["candidates"]
+    assert total["value"] == "$14.00"
+    assert total["text"] == "$14.00"
+    (date,) = find_field("Date", pages)["candidates"]
+    assert date["value"] == "2026-11-01"
+
+
+def test_tax_identifier_flags_ambiguous_characters_in_typed_positions():
+    pages = [
+        {
+            "page": 1,
+            "lines": [
+                {"text": "GSTIN: O9ABCDE1234F1Z5", "bbox": [10, 10, 300, 30], "confidence": 95},
+            ],
+        }
+    ]
+    field = find_field("GSTIN", pages)
+    assert field["status"] == "needs_review"
+    (candidate,) = field["candidates"]
+    assert candidate["value"] == "O9ABCDE1234F1Z5"
+    assert candidate["suggested_value"] == "09ABCDE1234F1Z5"
+
+
+def test_review_correction_preserves_raw_value_and_requires_unique_field():
+    from scripts.document_ocr import apply_corrections
+
+    result = {"fields": [{"label": "GSTIN", "candidates": [{"value": "O9ABCDE1234F1Z5"}]}]}
+    apply_corrections(result, {"GSTIN": "09ABCDE1234F1Z5"})
+    assert result["fields"][0]["correction"] == {"value": "09ABCDE1234F1Z5"}
+    assert result["fields"][0]["candidates"][0]["value"] == "O9ABCDE1234F1Z5"
+    with pytest.raises(ValueError, match="Unknown or duplicate"):
+        apply_corrections(result, {"Total": "17"})

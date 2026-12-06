@@ -43,15 +43,86 @@ def pages(path):
 
 
 def find_field(label, pages_read):
+    label = label.strip()
+    normalized = label.casefold()
+    shape = {
+        "total": r"(?:[A-Z]{2,3}\s*|[$₹€£]\s*)?\d[\d,. ]*",
+        "date": r"\d{1,4}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}",
+        "gstin": r"[A-Z0-9]{15}",
+    }.get(normalized)
     pattern = re.compile(r"^\s*" + re.escape(label) + r"\s*[:：]\s*(\S.*)$", re.I)
+    separated = re.compile(r"^" + re.escape(label) + r"\s*[:：]?$", re.I)
     candidates = []
     for page in pages_read:
         for line in page["lines"]:
+            spatial_match = False
             match = pattern.match(line["text"])
             if match:
-                candidates.append({"value": match[1], "page": page["page"], **line})
+                value_lines = [(match[1], line)]
+            elif shape and (
+                match := re.fullmatch(
+                    re.escape(label) + r"\s+(" + shape + ")", line["text"].strip(), re.I
+                )
+            ):
+                value_lines = [(match[1], line)]
+            elif label and separated.fullmatch(line["text"].strip()):
+                spatial_match = True
+                value_lines = [
+                    (item["text"].strip(), item)
+                    for item in nearby_values(line, page["lines"], shape)
+                ]
+            else:
+                continue
+            for value, evidence in value_lines:
+                candidate = {"value": value, "page": page["page"], **evidence}
+                if spatial_match:
+                    candidate["review_reason"] = "Value inferred from label position"
+                if normalized == "gstin":
+                    validate_gstin(candidate)
+                candidates.append(candidate)
     status = ("missing", "found", "ambiguous")[min(len(candidates), 2)]
+    if status == "found" and candidates[0].get("review_reason"):
+        status = "needs_review"
     return {"label": label, "status": status, "candidates": candidates}
+
+
+def nearby_values(label_line, lines, shape):
+    left, top, right, bottom = label_line["bbox"]
+    height = max(1, bottom - top)
+    row = []
+    below = []
+    for line in lines:
+        text = line["text"].strip()
+        if line is label_line or not text or re.match(r"^[^\d:：]+[:：]", text):
+            continue
+        if shape and not re.fullmatch(shape, text, re.I):
+            continue
+        x0, y0, _, y1 = line["bbox"]
+        if (
+            x0 >= right
+            and x0 - right <= 12 * height
+            and min(y1, bottom) - max(y0, top) >= height / 2
+        ):
+            row.append((x0 - right, line))
+        if 0 <= y0 - bottom <= 2 * height and left - height <= x0 <= right:
+            below.append((y0 - bottom, line))
+    return [line for _, line in sorted(row or below, key=lambda entry: entry[0])]
+
+
+GSTIN_PATTERN = re.compile(r"[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]")
+
+
+def validate_gstin(candidate):
+    raw = candidate["value"].upper()
+    if GSTIN_PATTERN.fullmatch(raw):
+        return
+    candidate["review_reason"] = "GSTIN does not match the expected structure"
+    suggested = "".join(
+        {"O": "0", "I": "1", "L": "1"}.get(char, char) if index in (0, 1, 7, 8, 9, 10) else char
+        for index, char in enumerate(raw)
+    )
+    if suggested != raw and GSTIN_PATTERN.fullmatch(suggested):
+        candidate["suggested_value"] = suggested
 
 
 def answer_question(reader, question, pages_read):
@@ -115,6 +186,22 @@ def write_atomic(path, text):
         temporary.unlink(missing_ok=True)
 
 
+def apply_corrections(result, corrections):
+    """Attach reviewed values while retaining the original candidates."""
+    if not isinstance(corrections, dict) or not corrections:
+        raise ValueError("Corrections must be a JSON object mapping field labels to values")
+    updates = []
+    for label, value in corrections.items():
+        matches = [field for field in result["fields"] if field["label"] == label]
+        if len(matches) != 1:
+            raise ValueError(f"Unknown or duplicate field label: {label}")
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"Expected a nonempty string for {label}")
+        updates.append((matches[0], value.strip()))
+    for field, value in updates:
+        field["correction"] = {"value": value}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -132,10 +219,23 @@ def main():
     )
     scan.add_argument("--question", action="append", default=[], help="Ask a local Ollama reader")
     scan.add_argument("--reader", default="qwen2.5:1.5b", help="Installed text model for questions")
+    correct = commands.add_parser("correct", help="Export reviewed JSON with original OCR evidence")
+    correct.add_argument("input", type=Path, help="Existing extraction JSON")
+    correct.add_argument(
+        "--values", type=Path, required=True, help="JSON mapping field labels to corrections"
+    )
+    correct.add_argument("--output", type=Path, required=True)
     for command in (setup, scan):
         command.add_argument("--models-dir", type=Path, default=DEFAULT_MODELS)
     args = parser.parse_args()
     try:
+        if args.command == "correct":
+            if len({p.resolve() for p in (args.input, args.values, args.output)}) != 3:
+                parser.error("Use distinct extraction, corrections and output paths")
+            result = json.loads(args.input.read_text(encoding="utf-8-sig"))
+            apply_corrections(result, json.loads(args.values.read_text(encoding="utf-8-sig")))
+            write_atomic(args.output, json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+            return
         if args.command == "setup":
             for language in args.languages:
                 print(model_path(args.models_dir, language, install=True))
