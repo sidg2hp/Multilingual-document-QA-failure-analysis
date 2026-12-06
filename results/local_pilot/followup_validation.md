@@ -21,7 +21,7 @@ A separate sensitivity run used one page per language and all five presets for e
 
 ## FUNSD question and crop audit
 
-I examined all 12 legacy form images with the annotated regions projected into the page. The audit found clear label mismatches. For example, one CASE NAME question was paired with the CASE TYPE value, and a TYPE OF PACKINGS question was paired with text under MARKET GEOGRAPHY. The earlier FUNSD layout scores also used normalized coordinates as pixels. They should be retired for layout analysis. The FUNSD source normalizes each axis to 0–1000, and the adapter now converts to pixels before cropping. [FUNSD dataset conversion source](https://huggingface.co/datasets/nielsr/funsd/blob/f515662179498ed802de0a25c97eda718ffce4f4/funsd.py)
+I examined all 12 legacy form images with the annotated regions projected into the page. The audit found clear label mismatches. For example, one CASE NAME question was paired with the CASE TYPE value, and a TYPE OF PACKINGS question was paired with text under MARKET GEOGRAPHY. The earlier FUNSD layout scores also used normalized coordinates as pixels. In the rerun on the same heuristic labels, LLaVA-Phi3 crop ANLS changed from 0.0000 to 0.2932, with clean-page ANLS still at 0.0833. The effect illustrates the coordinate defect. Use the official-links set for layout analysis. The FUNSD source normalizes each axis to 0–1000, and the adapter now converts to pixels before cropping. [FUNSD dataset conversion source](https://huggingface.co/datasets/nielsr/funsd/blob/f515662179498ed802de0a25c97eda718ffce4f4/funsd.py)
 
 The original FUNSD archive supplies official entity links and pixel boxes. The new loader uses those links and keeps uniquely labeled one-to-one question/answer pairs. The frozen 100-item control covers 47 pages, selected round-robin so each eligible page contributes before a second question is drawn. The 12-item pilot is a subset of those questions. Reserve the remaining questions for analysis after finalizing the study design. [100-item control](../../manifests/funsd_official_100.json) · [12-item pilot](../../manifests/funsd_official_pilot_12.json)
 
@@ -29,7 +29,7 @@ The original FUNSD archive supplies official entity links and pixel boxes. The n
 
 The pinned IndicVisionBench OCR split has 83–90 pages per language. The original planned allocation of five languages with 100 distinct pages each exceeds those counts. A candidate allocation uses ten languages with 50 distinct pages each. It preserves the overall count and changes the per-language sample size. Record the amendment and its impact on power before treating a run as confirmatory.
 
-The full 3B and 7B model comparison, 50-page final calibration and two independent bilingual annotations of 100 failures are open. The laptop pilots and source audit do not supply that evidence.
+The candidate manifest contains one question per page for 500 verified pages. Its page IDs are disjoint from all 50 pages in the calibration cache. The full 3B and 7B comparison and two independent bilingual annotations of 100 failures are open. [Candidate manifest](../../manifests/indic_candidate_500.json)
 
 ## Reproduce
 
@@ -39,6 +39,7 @@ Download the original FUNSD archive from the dataset authors at [FUNSD dataset a
 .\.venv\Scripts\python -m scripts.build_probe_set --mode funsd_official --max-samples 100 --out outputs/funsd_official_100.json
 .\.venv\Scripts\python -m scripts.prepare_local_data --dataset indic_ocr --per-language 5 --out-dir data/cache/indic_extended --manifest outputs/indic_extended_manifest.json
 .\.venv\Scripts\python -m scripts.benchmark_local_ocr --cache data/cache/indic_extended --output outputs/indic_extended.json
+.\.venv\Scripts\python -m scripts.prepare_indic_candidate --exclude-cache data/cache/indic_extended --output-cache data/cache/indic_candidate_500 --manifest outputs/indic_candidate_500.json
 .\.venv\Scripts\python -m pip install rapidfuzz==3.14.7
 .\.venv\Scripts\python -m scripts.calibrate_local_ocr --cache data/cache/indic_ocr --per-language 1 --output outputs/indic_calibration.json
 ```
