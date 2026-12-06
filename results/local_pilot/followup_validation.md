@@ -25,9 +25,11 @@ I examined all 12 legacy form images with the annotated regions projected into t
 
 The original FUNSD archive supplies official entity links and pixel boxes. The new loader uses those links and keeps uniquely labeled one-to-one question/answer pairs. The frozen 100-item control covers 47 pages, selected round-robin so each eligible page contributes before a second question is drawn. The 12-item pilot is a subset of those questions. Reserve the remaining questions for analysis after finalizing the study design. [100-item control](../../manifests/funsd_official_100.json) · [12-item pilot](../../manifests/funsd_official_pilot_12.json)
 
+On the 12 officially linked forms, the Tesseract and Qwen cascade scored 0.2946 on clean images and 0.3889 with the reference transcript. LLaVA-Phi3 scored 0.0000 on clean images, 0.2108 with the answer crop, and 0.5595 with reference text. These results describe the pilot set and local models. [Official-link results](funsd_official/tables.md) · [Legacy crop rerun](funsd_crop_fix/tables.md)
+
 ## Confirmatory study dependencies
 
-The pinned IndicVisionBench OCR split has 83–90 pages per language. The original planned allocation of five languages with 100 distinct pages each exceeds those counts. A candidate allocation uses ten languages with 50 distinct pages each. It preserves the overall count and changes the per-language sample size. Record the amendment and its impact on power before treating a run as confirmatory.
+The pinned IndicVisionBench OCR split has 83–90 pages per language. The original planned allocation of five languages with 100 distinct pages each exceeds those counts. A candidate allocation uses ten languages with 50 distinct pages each. It preserves the overall count and changes the per-language sample size. The draft records the change and the data and review protocol. Update the per-language power calculation before confirmatory use. [Draft study amendment](../../docs/study_amendment_draft.md)
 
 The candidate manifest contains one question per page for 500 verified pages. Its page IDs are disjoint from all 50 pages in the calibration cache. The full 3B and 7B comparison and two independent bilingual annotations of 100 failures are open. [Candidate manifest](../../manifests/indic_candidate_500.json)
 
@@ -37,6 +39,7 @@ Download the original FUNSD archive from the dataset authors at [FUNSD dataset a
 
 ```powershell
 .\.venv\Scripts\python -m scripts.build_probe_set --mode funsd_official --max-samples 100 --out outputs/funsd_official_100.json
+.\.venv\Scripts\python -m scripts.run_experiment --config configs/laptop_paired.yaml --mode funsd_official --manifest manifests/funsd_official_pilot_12.json --max-samples 12 --severity level_3 --resume --output-dir outputs/official_funsd_12
 .\.venv\Scripts\python -m scripts.prepare_local_data --dataset indic_ocr --per-language 5 --out-dir data/cache/indic_extended --manifest outputs/indic_extended_manifest.json
 .\.venv\Scripts\python -m scripts.benchmark_local_ocr --cache data/cache/indic_extended --output outputs/indic_extended.json
 .\.venv\Scripts\python -m scripts.prepare_indic_candidate --exclude-cache data/cache/indic_extended --output-cache data/cache/indic_candidate_500 --manifest outputs/indic_candidate_500.json
