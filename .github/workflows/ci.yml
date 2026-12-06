@@ -13,8 +13,8 @@ jobs:
       matrix:
         python-version: ["3.10", "3.11"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -37,3 +37,39 @@ jobs:
           assert report["not_reportable_reason"]
           print("smoke report gating OK")
           PY
+  local-ocr:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,local-ocr]"
+      - run: doc-ocr setup eng
+      - run: python -m pytest tests/test_document_ocr.py -q
+  distributions:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the source archive and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Verify installed entry point outside the checkout
+        run: |
+          python -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          doc-ocr --help
+          python -c "from importlib.resources import files; assert files('scripts').joinpath('win_ocr.ps1').is_file()"
+      - name: Upload release candidates
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: python-distributions
+          path: dist/*
+          if-no-files-found: error

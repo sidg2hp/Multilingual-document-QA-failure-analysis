@@ -66,3 +66,13 @@ def test_router_report_is_unavailable_with_too_few_items() -> None:
         samples, ocr_attrs, vlm_attrs, ocr_records, vlm_records, seed=42
     )
     assert result["available"] is False
+
+def test_local_mode_respects_requested_limit(monkeypatch):
+    from scripts import run_experiment
+
+    def fake_loader(dataset, cache_dir, max_items):
+        assert max_items == 2
+        return build_pipeline_smoke_samples()[:max_items]
+
+    monkeypatch.setattr(run_experiment, "load_cached_samples", fake_loader)
+    assert len(run_experiment.load_samples("funsd_local", {}, 2)) == 2

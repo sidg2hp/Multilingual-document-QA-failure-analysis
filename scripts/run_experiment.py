@@ -21,6 +21,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import yaml
@@ -199,20 +200,26 @@ def build_runner(
         if kind != "ocr":
             raise RuntimeError("windows_rule provides the OCR cascade only")
         return WindowsRuleCascade()
-    if backend == "windows_ollama":
+    if backend == "windows_ollama" or (backend == "local_ollama" and kind == "ocr"):
         if kind != "ocr":
             raise RuntimeError(
                 "windows_ollama provides the cascaded OCR path only; use "
                 "--models ocr, or the ollama backend for the VLM."
             )
         reader_cfg = cfg["models"]["text_qa_reader"]
+        engine = None
+        if backend == "local_ollama":
+            from src.models.local_tesseract import DEFAULT_MODELS, LocalTesseractEngine
+
+            engine = LocalTesseractEngine(cfg["project"].get("models_dir", DEFAULT_MODELS))
         return OllamaCascadedRunner(
+            ocr_engine=engine,
             reader_model_id=reader_cfg.get("ollama_model") or reader_cfg["model_id"],
             host=str(cfg.get("project", {}).get("ollama_host", "http://127.0.0.1:11434")),
             max_new_tokens=int(reader_cfg.get("max_new_tokens", 96)),
             dry_run=dry_run,
         )
-    if backend == "ollama":
+    if backend in ("ollama", "local_ollama"):
         if kind == "ocr":
             raise RuntimeError(
                 "The Ollama backend currently supports the OCR-free VLM only. "
@@ -260,6 +267,8 @@ def prompt_hash_for(
     condition: CounterfactualCondition,
     sample: DocumentQASample,
     architecture: str,
+    seed: int = 42,
+    max_context_chars: int = 8000,
 ) -> Optional[str]:
     """Pre-computes the prompt hash used as part of the cache key.
 
@@ -281,7 +290,7 @@ def prompt_hash_for(
             _, context = format_layout_aware_oracle_text(
                 sample.oracle_text, sample.layout_blocks
             )
-            context = truncate_context(context)
+            context = truncate_context(context, max_context_chars)
             return build_prompt(condition, sample.question, context=context).content_hash()
         return build_prompt(condition, sample.question).content_hash()
     if condition in (
@@ -290,9 +299,9 @@ def prompt_hash_for(
     ):
         text = sample.oracle_text or ""
         if condition == CounterfactualCondition.C3B_SHUFFLED_TEXT:
-            text = shuffle_transcript(text)
+            text = shuffle_transcript(text, seed=seed)
         return build_prompt(
-            condition, sample.question, context=truncate_context(text)
+            condition, sample.question, context=truncate_context(text, max_context_chars)
         ).content_hash()
     return build_prompt(condition, sample.question).content_hash()
 
@@ -396,7 +405,7 @@ def load_samples(mode: str, cfg: dict, max_samples: int) -> List[DocumentQASampl
             .get(dataset, {})
             .get("cache_dir", f"data/cache/{dataset}")
         )
-        return load_cached_samples(dataset, cache_dir, max_items=100000)
+        return load_cached_samples(dataset, cache_dir, max_items=max_samples)
     if mode == "indic_ocr":
         samples: List[DocumentQASample] = []
         for page in stream_indic_vision_bench_ocr(max_samples=max(max_samples * 3, 20)):
@@ -489,7 +498,9 @@ def run_model_across_conditions(
                 image_override=image_override,
                 perturbation_type=p_type,
                 perturbation_severity=p_sev,
-                prompt_hash=prompt_hash_for(condition, sample, architecture),
+                prompt_hash=prompt_hash_for(
+                    condition, sample, architecture, seed, getattr(runner, "max_context_chars", 8000)
+                ),
                 seed=seed,
             )
 
@@ -523,7 +534,9 @@ def run_condition_sweep_with_records(
                 sample,
                 condition,
                 cache,
-                prompt_hash=prompt_hash_for(condition, sample, architecture),
+                prompt_hash=prompt_hash_for(
+                    condition, sample, architecture, seed, getattr(runner, "max_context_chars", 8000)
+                ),
                 seed=seed,
             )
             for condition in BASELINE_CONDITIONS
@@ -891,21 +904,30 @@ def main() -> None:
     )
     parser.add_argument(
         "--backend",
-        choices=["transformers", "ollama", "windows_ollama", "windows_rule"],
+        choices=["transformers", "ollama", "local_ollama", "windows_ollama", "windows_rule"],
         default=None,
         help="Override project.backend.",
     )
     parser.add_argument("--output-dir", default=None)
+    parser.add_argument("--ollama-host", help="Override project.ollama_host for a local server")
     args = parser.parse_args()
 
     set_global_seed(args.seed)
     with open(args.config, "r", encoding="utf-8") as handle:
         cfg = yaml.safe_load(handle)
+    if args.ollama_host:
+        cfg["project"]["ollama_host"] = args.ollama_host
 
-    samples = load_samples(args.mode, cfg, args.max_samples)
+    if args.max_samples < 1:
+        parser.error("--max-samples must be positive")
+    # Local manifests can select rows beyond the initial contiguous slice.
+    limit = 100000 if args.manifest and args.mode in ("funsd_local", "indic_ocr_local") else args.max_samples
+    samples = load_samples(args.mode, cfg, limit)
     if args.manifest:
         samples = filter_samples_by_manifest(samples, load_manifest(args.manifest))
-        samples = samples[: args.max_samples]
+    samples = samples[: args.max_samples]
+    if not samples:
+        parser.error("No samples matched the selected dataset and manifest")
 
     dry_run = args.mode == "smoke"
     out_dir = Path(args.output_dir or cfg["project"]["output_dir"])
@@ -935,9 +957,7 @@ def main() -> None:
         )
 
     predictions_path = out_dir / f"predictions_{args.mode}.jsonl"
-    if not (args.resume and predictions_path.exists()):
-        with open(predictions_path, "w", encoding="utf-8") as handle:
-            pass
+    export_records = {}
 
     model_reports: Dict[str, object] = {}
     all_attributions: Dict[str, List[SampleAttribution]] = {}
@@ -988,9 +1008,10 @@ def main() -> None:
                 records_to_write.extend(condition_records.values())
         all_attributions[key] = attributions
         all_records[key] = records_for_report
-        with open(predictions_path, "a", encoding="utf-8") as handle:
-            for record in records_to_write:
-                handle.write(json.dumps(asdict(record), ensure_ascii=False) + "\n")
+        for record in records_to_write:
+            record_key = (key, record.sample_id, record.condition,
+                          record.perturbation_type, record.perturbation_severity)
+            export_records[record_key] = record
 
         architecture = "ocr_free_vlm" if key == "ocr_free_vlm" else "cascaded_ocr"
         model_reports[key] = {
@@ -1006,6 +1027,14 @@ def main() -> None:
             ),
         }
         runner.unload()
+
+    with NamedTemporaryFile("w", encoding="utf-8", dir=out_dir, delete=False) as handle:
+        for record in export_records.values():
+            handle.write(json.dumps(asdict(record), ensure_ascii=False) + "\n")
+    try:
+        Path(handle.name).replace(predictions_path)
+    finally:
+        Path(handle.name).unlink(missing_ok=True)
 
     paired = {}
     if "cascaded_ocr" in all_attributions and "ocr_free_vlm" in all_attributions:
@@ -1030,7 +1059,8 @@ def main() -> None:
             seed=args.seed,
         )
 
-    reportable = not dry_run and all(
+    laptop_pilot = backend in ("ollama", "windows_ollama", "windows_rule", "local_ollama")
+    reportable = not laptop_pilot and not dry_run and all(
         not sample.metadata.get("synthetic") for sample in samples
     )
     is_document_qa = args.mode in {
@@ -1050,7 +1080,8 @@ def main() -> None:
         "reportable": reportable,
         "not_reportable_reason": None
         if reportable
-        else "synthetic smoke data or dry-run mode; never cite these numbers",
+        else ("Hardware-constrained local pilot; descriptive results only" if laptop_pilot
+              else "synthetic smoke data or dry-run mode; never cite these numbers"),
         "mode": args.mode,
         "is_document_qa": is_document_qa,
         "seed": args.seed,
@@ -1081,7 +1112,7 @@ def main() -> None:
                 else "",
                 "Local Ollama Q4 pilot: model tags are mutable and this is not "
                 "the pinned HF paper path."
-                if backend in ("ollama", "windows_ollama")
+                if backend in ("ollama", "local_ollama", "windows_ollama")
                 else "",
                 "Windows OCR exposes only English recognizers here; this is a "
                 "Latin-script control, not an Indic OCR baseline."
@@ -1094,7 +1125,8 @@ def main() -> None:
             if warning
         ],
         "predictions_path": str(predictions_path),
-        "manifest_path": args.write_manifest,
+        "manifest_path": args.manifest or args.write_manifest,
+        "ollama_host": cfg["project"].get("ollama_host") if laptop_pilot else None,
     }
 
     if args.sweep:

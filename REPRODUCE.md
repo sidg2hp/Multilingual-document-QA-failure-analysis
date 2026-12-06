@@ -1,8 +1,9 @@
 # Reproducing the harness
 
-This file reproduces the **engineering pipeline**, not a paper result. As of
-commit `fca2cb2` there has been no real-model confirmatory run. Read
-`docs/peer_review.md` first.
+The December laptop evaluation has its own [model setup, dataset selection and reproduction commands](results/local_pilot/laptop_evaluation.md).
+
+
+For an installation check, run the [invoice quickstart](README.md#run-it-on-your-documents). The instructions below reproduce the research pipeline. The pre-registered confirmatory study remains open.
 
 ## 1. Environment
 

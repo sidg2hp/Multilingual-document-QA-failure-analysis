@@ -157,3 +157,9 @@ def test_counterfactual_error_attribution() -> None:
     summary = summarize_attributions([attr])
     assert summary["num_samples"] == 1
     assert summary["primary_failure_stage_distribution"]["text_recognition"] == 1.0
+
+
+def test_optional_indic_digit_normalization():
+    from src.evaluation.metrics import normalize_text
+
+    assert normalize_text("१२৩৪૫૬", canonicalize_indic_digits=True) == "123456"

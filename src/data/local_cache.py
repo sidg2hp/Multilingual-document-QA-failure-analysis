@@ -12,8 +12,6 @@ from typing import List
 from PIL import Image
 
 from src.data.datasets import (
-    FUNSD_REVISION,
-    INDIC_VISION_BENCH_REVISION,
     DATASET_SPECS,
     sample_from_indic_ocr_row,
     samples_from_funsd_row,
@@ -39,7 +37,7 @@ def load_funsd_cache(
     rows = _read_rows(root / "rows.jsonl")
     samples: List[DocumentQASample] = []
     for row in rows:
-        image_path = root / str(row["image_path"])
+        image_path = root / str(row["image_path"]).replace("\\", "/")
         if not image_path.exists():
             continue
         row = dict(row)
@@ -59,7 +57,7 @@ def load_indic_ocr_cache(
     rows = _read_rows(root / "rows.jsonl")
     items: List[DocumentQASample] = []
     for row in rows[:max_pages]:
-        image_path = root / str(row["image_path"])
+        image_path = root / str(row["image_path"]).replace("\\", "/")
         if not image_path.exists():
             continue
         row = dict(row)

@@ -1,14 +1,14 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "docqa-failure-analysis"
-version = "0.1.0"
-description = "Counterfactual error attribution for multilingual document QA (research harness)"
+version = "0.2.0"
+description = "Offline multilingual document extraction, evidence review and QA evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 authors = [{ name = "sidg2hp" }]
 keywords = ["document-qa", "ocr", "vlm", "multilingual", "error-analysis"]
 dependencies = [
@@ -21,7 +21,11 @@ dependencies = [
   "requests>=2.31",
 ]
 
+[project.scripts]
+doc-ocr = "scripts.document_ocr:main"
+
 [project.optional-dependencies]
+local-ocr = ["tesserocr==2.13.0", "pypdfium2==5.15.2"]
 data = ["datasets>=2.20"]
 gpu = [
   "torch>=2.2",
@@ -39,6 +43,9 @@ Repository = "https://github.com/sidg2hp/Multilingual-document-QA-failure-analys
 
 [tool.setuptools.packages.find]
 include = ["src*", "scripts*"]
+
+[tool.setuptools.package-data]
+scripts = ["*.ps1"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

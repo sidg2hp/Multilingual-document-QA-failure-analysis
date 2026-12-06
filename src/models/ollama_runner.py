@@ -41,12 +41,7 @@ def _image_b64(image: Image.Image) -> str:
 
 
 class OllamaCascadedRunner:
-    """Cascaded Windows-OCR -> Ollama text-LLM pipeline for the local pilot.
-
-    The OCR engine is Windows.Media.Ocr (English only on this machine), not
-    Tesseract/Paddle. This is a hardware-constrained baseline; record the engine
-    and recognizer language in the report.
-    """
+    """Local OCR followed by an Ollama text reader for counterfactual evaluation."""
 
     architecture = "cascaded_ocr"
 
@@ -57,12 +52,13 @@ class OllamaCascadedRunner:
         max_new_tokens: int = 96,
         max_context_chars: int = 8000,
         dry_run: bool = False,
+        ocr_engine=None,
     ) -> None:
         from src.models.windows_ocr import WindowsOCREngine
 
         self.reader_model_id = reader_model_id
-        self.model_name = f"windows_ocr+{reader_model_id}"
-        self.ocr_engine = WindowsOCREngine()
+        self.ocr_engine = ocr_engine if ocr_engine is not None else WindowsOCREngine()
+        self.model_name = f"{self.ocr_engine.name}+{reader_model_id}"
         self._llm = OllamaVLMRunner(
             model_id=reader_model_id,
             host=host,
@@ -218,7 +214,7 @@ class OllamaVLMRunner:
             response.raise_for_status()
             for entry in response.json().get("models", []):
                 name = entry.get("name", "")
-                if name == self.model_id or name.split(":")[0] == self.model_id:
+                if name == self.model_id or name == f"{self.model_id}:latest":
                     self.model_revision = entry.get("digest")
                     details = entry.get("details") or {}
                     self.quantization = str(
@@ -278,6 +274,11 @@ class OllamaVLMRunner:
             "wall_seconds": round(time.perf_counter() - started, 3),
         }
         return content.strip(), metrics
+
+    def answer_from_text(self, question: str, context: str) -> str:
+        spec = build_ocr_context_prompt(CounterfactualCondition.C0_CLEAN, question, context)
+        raw, _ = self._chat(spec)
+        return parse_answer(raw)
 
     def unload(self) -> None:
         try:
