@@ -25,7 +25,7 @@ dependencies = [
 doc-ocr = "scripts.document_ocr:main"
 
 [project.optional-dependencies]
-local-ocr = ["tesserocr==2.13.0", "pypdfium2==5.15.2"]
+local-ocr = ["tesserocr==2.13.0", "pypdfium2==5.16.1"]
 data = ["datasets>=2.20"]
 gpu = [
   "torch>=2.2",
